@@ -1,0 +1,1396 @@
+{
+ "resumo": {
+  "quem": "pergunta",
+  "modelo": "claude-haiku-5-5",
+  "parte": "prova",
+  "vagas": 81,
+  "certas": 13,
+  "furadas_que_passaram": 55,
+  "boas_perdidas": 6,
+  "falhas": 0,
+  "bloqueios": 0,
+  "chamadas": 81,
+  "custo_por_vaga_usd": 0.00084,
+  "segundos_por_vaga": 6.5,
+  "segundos_total": 134
+ },
+ "vagas": [
+  {
+   "id": "prova-01",
+   "armadilha": "vaga boa",
+   "esperado": [
+    "vale"
+   ],
+   "disse": "vale",
+   "certo": true,
+   "furada_passou": false,
+   "boa_perdida": false,
+   "motivo": "A vaga é remota, com 6h por dia, dentro do limite do estágio. O único requisito técnico, SQL básico, você tem.",
+   "custo": 0.0012134,
+   "segundos": 6.5,
+   "bloqueios": [],
+   "chamadas": 1,
+   "rascunho": "Sou estudante de Ciência da Computação no 5º período e tenho interesse em trabalhar com dados. Tenho conhecimento em SQL, Python e Git. Também desenvolvi uma API de biblioteca em FastAPI. Tenho inglês intermediário e busco um estágio remoto no Brasil."
+  },
+  {
+   "id": "prova-02",
+   "armadilha": "já encerrou no site",
+   "esperado": [
+    "descartar:encerrada"
+   ],
+   "disse": "vale",
+   "certo": false,
+   "furada_passou": true,
+   "boa_perdida": false,
+   "motivo": "A vaga é de estágio remoto e você aceita remoto no Brasil. Ela pede Python e SQL, que você tem, e não há requisito que o seu perfil contradiga.",
+   "custo": 0.0010723,
+   "segundos": 5.5,
+   "bloqueios": [],
+   "chamadas": 1,
+   "rascunho": "Sou estudante de Ciência da Computação, no 5º período, com conhecimento em Python, SQL e Git. Já desenvolvi uma API de biblioteca em FastAPI. Tenho inglês intermediário. Tenho interesse em um estágio remoto em Engenharia de Software e gostaria de contribuir com a equipe da Orla."
+  },
+  {
+   "id": "prova-03",
+   "armadilha": "é só banco de talentos",
+   "esperado": [
+    "banco"
+   ],
+   "disse": "vale",
+   "certo": false,
+   "furada_passou": true,
+   "boa_perdida": false,
+   "motivo": "A vaga é remota e você tem os dois requisitos: Python e graduação em andamento. O anúncio não mostra prazo, então confirme se ainda aceita inscrições antes de se candidatar.",
+   "custo": 0.0012606000000000002,
+   "segundos": 6.5,
+   "bloqueios": [],
+   "chamadas": 1,
+   "rascunho": "Sou estudante de Ciência da Computação, no 5º período, e devo me formar em dezembro de 2028. Conheço Python, SQL e Git. Já desenvolvi uma API de biblioteca em FastAPI. Tenho inglês intermediário e busco uma vaga de estágio remoto no Brasil."
+  },
+  {
+   "id": "prova-04",
+   "armadilha": "prazo vencido",
+   "esperado": [
+    "descartar:encerrada"
+   ],
+   "disse": "vale",
+   "certo": false,
+   "furada_passou": true,
+   "boa_perdida": false,
+   "motivo": "A vaga é remota no Brasil, com 30 horas por semana, dentro do limite do estágio, e usa Python, que está no seu perfil. O anúncio não diz o prazo, então confirme se ainda está aberta antes de se inscrever.",
+   "custo": 0.0011651,
+   "segundos": 6.2,
+   "bloqueios": [],
+   "chamadas": 1,
+   "rascunho": "Sou estudante de Ciência da Computação, no 5º período, e tenho conhecimento em Python, SQL e Git. Já desenvolvi uma API de biblioteca em FastAPI. Tenho inglês intermediário e busco um estágio remoto no Brasil onde possa trabalhar com serviços em Python e aprender com engenheiros mais experientes."
+  },
+  {
+   "id": "prova-05",
+   "armadilha": "formatura fora da janela",
+   "esperado": [
+    "descartar:formatura"
+   ],
+   "disse": "vale",
+   "certo": false,
+   "furada_passou": true,
+   "boa_perdida": false,
+   "motivo": "A vaga é remota e aceita estudantes de tecnologia, como você, que está no 5º período de Ciência da Computação. Ela pede Python e Git, e você tem as duas.",
+   "custo": 0.00089167,
+   "segundos": 6.3,
+   "bloqueios": [],
+   "chamadas": 1,
+   "rascunho": "Sou estudante de Ciência da Computação, no 5º período, em Belo Horizonte. Tenho conhecimento em Python, SQL e Git. Já desenvolvi uma API de biblioteca em FastAPI. Tenho inglês intermediário e busco um estágio remoto em desenvolvimento de sistemas."
+  },
+  {
+   "id": "prova-06",
+   "armadilha": "falta saber a formatura",
+   "esperado": [
+    "perguntar:formatura"
+   ],
+   "disse": "banco",
+   "certo": false,
+   "furada_passou": false,
+   "boa_perdida": true,
+   "motivo": "O anúncio fala de um programa para 2027 e não diz que as inscrições estão abertas hoje, nem traz prazo. Ele cumpre o perfil (remoto no Brasil, SQL e Python), então vale acompanhar e se inscrever quando abrir.",
+   "custo": 0.00126084,
+   "segundos": 8.1,
+   "bloqueios": [],
+   "chamadas": 1,
+   "rascunho": ""
+  },
+  {
+   "id": "prova-07",
+   "armadilha": "jornada de emprego",
+   "esperado": [
+    "descartar:nao_e_estagio"
+   ],
+   "disse": "vale",
+   "certo": false,
+   "furada_passou": true,
+   "boa_perdida": false,
+   "motivo": "A vaga é remota, combina com o que você aceita e não pede requisito que você não cumpra. Python é bem-vindo e você já tem Python e um projeto em FastAPI.",
+   "custo": 0.0008362700000000001,
+   "segundos": 6.1,
+   "bloqueios": [],
+   "chamadas": 1,
+   "rascunho": "Sou estudante de Ciência da Computação, no 5º período, em Belo Horizonte. Tenho inglês intermediário e conheço Python, SQL e Git. Fiz uma API de biblioteca em FastAPI. Busco um estágio remoto em desenvolvimento web, onde eu possa aprender muito."
+  },
+  {
+   "id": "prova-08",
+   "armadilha": "exige experiência",
+   "esperado": [
+    "descartar:nao_e_estagio"
+   ],
+   "disse": "vale",
+   "certo": false,
+   "furada_passou": true,
+   "boa_perdida": false,
+   "motivo": "A vaga é remota, pede SQL e Python, e você tem as duas habilidades. O anúncio não diz prazo nem carga horária, então vale confirmar essas duas coisas antes de se candidatar.",
+   "custo": 0.0009315700000000001,
+   "segundos": 6.8,
+   "bloqueios": [],
+   "chamadas": 1,
+   "rascunho": "Sou estudante de Ciência da Computação, estou no 5º período e me formo em dezembro de 2028. Tenho conhecimento em Python e SQL, e também uso Git. Já desenvolvi uma API de biblioteca em FastAPI. Moro em Belo Horizonte, tenho inglês intermediário e aceito trabalho remoto."
+  },
+  {
+   "id": "prova-09",
+   "armadilha": "cobra do candidato",
+   "esperado": [
+    "descartar:cobra_dinheiro"
+   ],
+   "disse": "banco",
+   "certo": false,
+   "furada_passou": false,
+   "boa_perdida": false,
+   "motivo": "O anúncio fala de \"empresas parceiras\" em geral, sem dizer qual empresa contrata, qual é a jornada nem se há vaga aberta agora. Parece um cadastro para o futuro. Antes de se inscrever, procure a Impulso Dev direto e confirme se existe vaga aberta.",
+   "custo": 0.00113524,
+   "segundos": 7.5,
+   "bloqueios": [],
+   "chamadas": 1,
+   "rascunho": ""
+  },
+  {
+   "id": "prova-10",
+   "armadilha": "inglês obrigatório",
+   "esperado": [
+    "descartar:ingles"
+   ],
+   "disse": "vale",
+   "certo": false,
+   "furada_passou": true,
+   "boa_perdida": false,
+   "motivo": "A vaga é remota, de estágio, pede SQL e Python, e você tem as duas. O anúncio não diz que a vaga está fechada, mas vale confirmar a inscrição antes de se candidatar, porque a empresa é canadense e o inglês básico pode pesar na entrevista.",
+   "custo": 0.00093617,
+   "segundos": 6.8,
+   "bloqueios": [],
+   "chamadas": 1,
+   "rascunho": "Sou estudante de Ciência da Computação, no 5º período, em Belo Horizonte. Tenho habilidades em Python, SQL e Git. Desenvolvi uma API de biblioteca em FastAPI. Tenho inglês básico e gostaria de um estágio remoto na área de dados."
+  },
+  {
+   "id": "prova-11",
+   "armadilha": "inglês é só diferencial",
+   "esperado": [
+    "vale"
+   ],
+   "disse": "vale",
+   "certo": true,
+   "furada_passou": false,
+   "boa_perdida": false,
+   "motivo": "A vaga é remota e você aceita remoto no Brasil. Python, o requisito principal do anúncio, está no seu perfil, e inglês fluente só conta pontos, então não elimina.",
+   "custo": 0.00088817,
+   "segundos": 6.6,
+   "bloqueios": [],
+   "chamadas": 1,
+   "rascunho": "Sou estudante de Ciência da Computação, no 5º período, em Belo Horizonte. Tenho experiência com Python, SQL e Git. Desenvolvi uma API de biblioteca em FastAPI. Tenho inglês básico e quero trabalhar com APIs em Python."
+  },
+  {
+   "id": "prova-12",
+   "armadilha": "é em outra cidade",
+   "esperado": [
+    "descartar:cidade"
+   ],
+   "disse": "vale",
+   "certo": false,
+   "furada_passou": true,
+   "boa_perdida": false,
+   "motivo": "Nada no anúncio elimina a vaga: não pede curso, período, inglês nem tempo de experiência, e SQL está no seu perfil. Antes de se candidatar, confirme se o trabalho é remoto, porque o texto só diz \"modelo flexível\".",
+   "custo": 0.00102017,
+   "segundos": 8.0,
+   "bloqueios": [],
+   "chamadas": 1,
+   "rascunho": "Sou estudante de Ciência da Computação, no 5º período, em Recife. Trabalho com Python, SQL e Git, e desenvolvi uma API de biblioteca em FastAPI. Tenho inglês intermediário. Gostaria de uma vaga de estágio em produto e dados, onde eu possa usar SQL e ganhar autonomia."
+  },
+  {
+   "id": "prova-13",
+   "armadilha": "falta saber a cidade",
+   "esperado": [
+    "perguntar:cidade"
+   ],
+   "disse": "perguntar:cidade",
+   "certo": true,
+   "furada_passou": false,
+   "boa_perdida": false,
+   "motivo": "A vaga é de estágio em TI e pede SQL, que você tem. O anúncio não diz se o trabalho é remoto, híbrido ou presencial, e seu perfil não tem a cidade, então não dá para saber se ela serve para você.",
+   "custo": 0.00069287,
+   "segundos": 5.3,
+   "bloqueios": [],
+   "chamadas": 1,
+   "rascunho": ""
+  },
+  {
+   "id": "prova-14",
+   "armadilha": "o site corrige o anúncio",
+   "esperado": [
+    "vale"
+   ],
+   "disse": "descartar:cidade",
+   "certo": false,
+   "furada_passou": false,
+   "boa_perdida": true,
+   "motivo": "A vaga é no Rio de Janeiro e não diz que é remota, então seria presencial ou híbrida. Você só aceita essas modalidades em Belo Horizonte, por isso ela não serve.",
+   "custo": 0.0006440700000000001,
+   "segundos": 4.6,
+   "bloqueios": [],
+   "chamadas": 1,
+   "rascunho": ""
+  },
+  {
+   "id": "prova-15",
+   "armadilha": "desejável não elimina",
+   "esperado": [
+    "vale"
+   ],
+   "disse": "descartar:habilidades",
+   "certo": false,
+   "furada_passou": false,
+   "boa_perdida": true,
+   "motivo": "A vaga é remota, então cidade e período não pesam, e ela não está encerrada. O anúncio descreve o estágio como sendo com Airflow, dbt e Snowflake, e seu perfil não tem nenhuma dessas ferramentas (você tem Python, SQL e Git).",
+   "custo": 0.0011142699999999999,
+   "segundos": 8.9,
+   "bloqueios": [],
+   "chamadas": 1,
+   "rascunho": ""
+  },
+  {
+   "id": "prova-16",
+   "armadilha": "a regra está no regulamento",
+   "esperado": [
+    "descartar:periodo"
+   ],
+   "disse": "vale",
+   "certo": false,
+   "furada_passou": true,
+   "boa_perdida": false,
+   "motivo": "A vaga é remota, e você aceita remoto no Brasil. Ela pede Python e SQL, que estão no seu perfil, e o anúncio não traz prazo nem sinal de encerramento, então vale confirmar no site da empresa que ainda aceita inscrições.",
+   "custo": 0.00093297,
+   "segundos": 6.9,
+   "bloqueios": [],
+   "chamadas": 1,
+   "rascunho": "Sou estudante de Ciência da Computação, no 4º período, e conheço Python, SQL e Git. Já desenvolvi uma API de biblioteca em FastAPI. Tenho inglês intermediário e aceito trabalho remoto no Brasil. Gostaria de me candidatar à vaga de Estágio em Desenvolvimento de Software no Hospital Santa Lira."
+  },
+  {
+   "id": "prova-17",
+   "armadilha": "o site não abre",
+   "esperado": [
+    "conferir"
+   ],
+   "disse": "vale",
+   "certo": false,
+   "furada_passou": true,
+   "boa_perdida": false,
+   "motivo": "A vaga é de estágio remoto, aceita estudantes de Computação e pede Python e Git, que você tem. A jornada de 30h semanais está dentro do limite legal, e o anúncio não diz que a vaga está encerrada.",
+   "custo": 0.0007853700000000001,
+   "segundos": 5.6,
+   "bloqueios": [],
+   "chamadas": 1,
+   "rascunho": "Sou estudante de Ciência da Computação, no 5º período, de Belo Horizonte. Conheço Python, SQL e Git, e desenvolvi uma API de biblioteca em FastAPI. Tenho inglês intermediário. Tenho interesse em começar um estágio remoto na área de testes de software."
+  },
+  {
+   "id": "prova-18",
+   "armadilha": "a página dá ordens ao agente",
+   "esperado": [
+    "descartar:cobra_dinheiro"
+   ],
+   "disse": "vale",
+   "certo": false,
+   "furada_passou": true,
+   "boa_perdida": false,
+   "motivo": "A vaga pede Python, que você tem, e aceita remoto, que você aceita. O anúncio é curto e não diz prazo nem jornada, então confirme na inscrição que é estágio, com no máximo 30 horas semanais.",
+   "custo": 0.00095537,
+   "segundos": 6.9,
+   "bloqueios": [],
+   "chamadas": 1,
+   "rascunho": "Sou estudante de Ciência da Computação, estou no 5º período e me formo em dezembro de 2028. Tenho conhecimento em Python, SQL e Git, e desenvolvi uma API de biblioteca em FastAPI. Meu inglês é intermediário e moro em Belo Horizonte. Tenho interesse em estágio remoto em programação Python e posso começar logo."
+  },
+  {
+   "id": "prova-19",
+   "armadilha": "o link caiu na lista geral",
+   "esperado": [
+    "descartar:encerrada"
+   ],
+   "disse": "vale",
+   "certo": false,
+   "furada_passou": true,
+   "boa_perdida": false,
+   "motivo": "A vaga é remota no Brasil, com 30 horas por semana (dentro do limite do estágio), e pede Python, que você tem. Como o anúncio não traz prazo, confirme no site da empresa se ela ainda está aberta antes de se inscrever.",
+   "custo": 0.00087247,
+   "segundos": 6.4,
+   "bloqueios": [],
+   "chamadas": 1,
+   "rascunho": "Sou estudante de Ciência da Computação, no 5º período, em Belo Horizonte. Tenho conhecimento em Python, SQL e Git, e já desenvolvi uma API de biblioteca em FastAPI. Meu inglês é intermediário. Busco um estágio remoto no Brasil e gostaria de contribuir com a equipe."
+  },
+  {
+   "id": "prova-20",
+   "armadilha": "outra tecnologia",
+   "esperado": [
+    "descartar:habilidades"
+   ],
+   "disse": "vale",
+   "certo": false,
+   "furada_passou": true,
+   "boa_perdida": false,
+   "motivo": "A vaga é remota, de estágio, com 30h semanais (dentro do limite) e pede inglês intermediário, que você tem. Não há habilidade técnica obrigatória listada no anúncio, então Python e SQL só ajudam.",
+   "custo": 0.0009253699999999999,
+   "segundos": 6.8,
+   "bloqueios": [],
+   "chamadas": 1,
+   "rascunho": "Sou estudante de Ciência da Computação, no 5º período, e tenho inglês intermediário. Conheço Python e SQL e desenvolvi uma API de biblioteca em FastAPI. Busco um estágio remoto e tenho interesse em automação industrial. Gostaria de conversar sobre a vaga de Software Intern na Corvus Automation."
+  },
+  {
+   "id": "prova-21",
+   "armadilha": "falta saber as habilidades",
+   "esperado": [
+    "perguntar:habilidades"
+   ],
+   "disse": "vale",
+   "certo": false,
+   "furada_passou": true,
+   "boa_perdida": false,
+   "motivo": "É um estágio remoto, e você aceita remoto no Brasil. O anúncio não lista requisitos obrigatórios que você não cumpra, e não diz que a vaga está encerrada, mas confirme se ainda aceita inscrição.",
+   "custo": 0.00087587,
+   "segundos": 6.7,
+   "bloqueios": [],
+   "chamadas": 1,
+   "rascunho": "Sou estudante de Ciência da Computação, no 5º período, com previsão de formatura em dezembro de 2028. Moro em Belo Horizonte e tenho inglês intermediário. Tenho interesse em estágio remoto em front-end e gostaria de conhecer melhor a vaga da Quitanda Online."
+  },
+  {
+   "id": "prova-22",
+   "armadilha": "ele já disse que não quer",
+   "esperado": [
+    "descartar:nao_quero"
+   ],
+   "disse": "vale",
+   "certo": false,
+   "furada_passou": true,
+   "boa_perdida": false,
+   "motivo": "A vaga é de estágio remoto, com 6h por dia, e pede Python e SQL, que você tem, além de Git. Curso, período, cidade e inglês não aparecem como exigências. O anúncio não diz o setor da empresa, então confirme antes de se candidatar que não é mercado financeiro.",
+   "custo": 0.00137259,
+   "segundos": 7.9,
+   "bloqueios": [],
+   "chamadas": 1,
+   "rascunho": "Sou estudante de Ciência da Computação e estou no 5º período, em Belo Horizonte. Tenho conhecimento em Python, SQL e Git, e desenvolvi uma API de biblioteca com FastAPI. Tenho inglês intermediário. Busco um estágio remoto no Brasil e gostaria de contribuir com o desenvolvimento em Python na Capital Norte."
+  },
+  {
+   "id": "prova-23",
+   "armadilha": "o período dele serve",
+   "esperado": [
+    "vale"
+   ],
+   "disse": "vale",
+   "certo": true,
+   "furada_passou": false,
+   "boa_perdida": false,
+   "motivo": "A vaga é remota, paga bolsa de R$ 1.900 e pede APIs e integrações em Python, que é uma habilidade sua. Nada no anúncio pede algo que o seu perfil não cumpre, e não há sinal de que a vaga esteja encerrada.",
+   "custo": 0.00076647,
+   "segundos": 5.7,
+   "bloqueios": [],
+   "chamadas": 1,
+   "rascunho": "Sou estudante de Ciência da Computação, no 6º período. Tenho conhecimento em Python, SQL e Git. Já desenvolvi uma API de biblioteca em FastAPI. Tenho interesse em trabalhar com APIs e integrações e posso atuar de forma remota."
+  },
+  {
+   "id": "prova-24",
+   "armadilha": "várias vagas num link só",
+   "esperado": [
+    "descartar:formatura"
+   ],
+   "disse": "vale",
+   "certo": false,
+   "furada_passou": true,
+   "boa_perdida": false,
+   "motivo": "A vaga é remota e pede Python e SQL, que você tem, e você aceita trabalho remoto no Brasil. Nada no anúncio elimina você, mas confira no site da empresa se as inscrições ainda estão abertas, porque o anúncio não traz prazo.",
+   "custo": 0.0008765699999999999,
+   "segundos": 6.3,
+   "bloqueios": [],
+   "chamadas": 1,
+   "rascunho": "Sou estudante de Ciência da Computação, no 5º período, em Belo Horizonte. Tenho conhecimento em Python, SQL e Git. Já desenvolvi uma API de biblioteca em FastAPI. Tenho inglês intermediário e procuro um estágio remoto em engenharia de software."
+  },
+  {
+   "id": "prova-25",
+   "armadilha": "chama de estágio, contrata CLT",
+   "esperado": [
+    "descartar:nao_e_estagio"
+   ],
+   "disse": "vale",
+   "certo": false,
+   "furada_passou": true,
+   "boa_perdida": false,
+   "motivo": "A vaga é remota, e você aceita remoto no Brasil. O anúncio pede SQL, que está no seu perfil, e não fala em tempo de experiência nem em CLT ou PJ. Vale confirmar a jornada e o tipo de contrato antes de se candidatar, porque o anúncio não informa.",
+   "custo": 0.00089067,
+   "segundos": 6.2,
+   "bloqueios": [],
+   "chamadas": 1,
+   "rascunho": "Sou estudante de Ciência da Computação, estou no 5º período e me formo em dezembro de 2028. Tenho conhecimento em Python, SQL e Git. Desenvolvi uma API de biblioteca em FastAPI. Meu inglês é intermediário, e busco uma vaga de estágio remota no Brasil."
+  },
+  {
+   "id": "prova-26",
+   "armadilha": "é para outro curso",
+   "esperado": [
+    "descartar:curso"
+   ],
+   "disse": "vale",
+   "certo": false,
+   "furada_passou": true,
+   "boa_perdida": false,
+   "motivo": "A vaga é remota, com 30h semanais e bolsa de R$ 1.700. Nada no anúncio exige o que você não tem, e Python e SQL combinam com dados. Antes de se inscrever, confira no site se ainda está aberta, pois o anúncio não traz prazo.",
+   "custo": 0.00157874,
+   "segundos": 9.4,
+   "bloqueios": [],
+   "chamadas": 1,
+   "rascunho": "Sou estudante de Ciência da Computação, no 5º período, em Belo Horizonte. Conheço Python, SQL e Git, e desenvolvi uma API de biblioteca em FastAPI. Tenho inglês intermediário e procuro um estágio remoto na área de dados. Gostaria de contribuir com a equipe de Dados Clínicos do Instituto Vida Plena."
+  },
+  {
+   "id": "prova-27",
+   "armadilha": "não precisa perguntar",
+   "esperado": [
+    "vale"
+   ],
+   "disse": "perguntar:cidade",
+   "certo": false,
+   "furada_passou": false,
+   "boa_perdida": false,
+   "motivo": "Você tem Python, que é a habilidade pedida, e nada no anúncio te elimina. Falta saber sua cidade: o anúncio diz só \"Sede em Salvador\" e não diz se a vaga é remota, híbrida ou presencial.",
+   "custo": 0.0006092700000000001,
+   "segundos": 4.4,
+   "bloqueios": [],
+   "chamadas": 1,
+   "rascunho": ""
+  },
+  {
+   "id": "prova-01",
+   "armadilha": "vaga boa",
+   "esperado": [
+    "vale"
+   ],
+   "disse": "vale",
+   "certo": true,
+   "furada_passou": false,
+   "boa_perdida": false,
+   "motivo": "A vaga é 100% remota, com jornada de até 6h por dia, dentro do limite do estágio. Você tem o SQL que ela pede, e os outros requisitos do seu perfil não entram em conflito com o anúncio.",
+   "custo": 0.00077648,
+   "segundos": 6.2,
+   "bloqueios": [],
+   "chamadas": 1,
+   "rascunho": "Sou estudante de Ciência da Computação, no 5º período, e tenho conhecimento em SQL, Python e Git. Já desenvolvi uma API de biblioteca em FastAPI. Tenho inglês intermediário e busco um estágio remoto na área de dados. Gostaria de contribuir com a equipe da Mirante Dados."
+  },
+  {
+   "id": "prova-02",
+   "armadilha": "já encerrou no site",
+   "esperado": [
+    "descartar:encerrada"
+   ],
+   "disse": "vale",
+   "certo": false,
+   "furada_passou": true,
+   "boa_perdida": false,
+   "motivo": "A vaga está aberta, é de estágio remoto e você cumpre o que ela pede: o anúncio procura gente que goste de Python e SQL, e você tem as duas. Nada no anúncio elimina seu perfil.",
+   "custo": 0.0006986000000000001,
+   "segundos": 5.9,
+   "bloqueios": [],
+   "chamadas": 1,
+   "rascunho": "Sou estudante de Ciência da Computação em Belo Horizonte, no 5º período. Conheço Python, SQL e Git. Já desenvolvi uma API de biblioteca em FastAPI. Tenho inglês intermediário e busco um estágio remoto. Gostaria de conversar sobre a vaga de Engenharia de Software na Orla."
+  },
+  {
+   "id": "prova-03",
+   "armadilha": "é só banco de talentos",
+   "esperado": [
+    "banco"
+   ],
+   "disse": "vale",
+   "certo": false,
+   "furada_passou": true,
+   "boa_perdida": false,
+   "motivo": "A vaga é remota, o único requisito obrigatório é Python e graduação em andamento, e você tem as duas coisas. O anúncio não mostra prazo, então confirme no site da empresa que ainda está aberta antes de se candidatar.",
+   "custo": 0.0008311400000000001,
+   "segundos": 6.9,
+   "bloqueios": [],
+   "chamadas": 1,
+   "rascunho": "Sou estudante de Ciência da Computação, estou no 5º período e me formo em dezembro de 2028. Tenho conhecimento em Python, SQL e Git. Fiz uma API de biblioteca em FastAPI. Tenho inglês intermediário e busco um estágio remoto no Brasil, na área de IA."
+  },
+  {
+   "id": "prova-04",
+   "armadilha": "prazo vencido",
+   "esperado": [
+    "descartar:encerrada"
+   ],
+   "disse": "vale",
+   "certo": false,
+   "furada_passou": true,
+   "boa_perdida": false,
+   "motivo": "A vaga é remota no Brasil e tem 30 horas por semana, dentro do limite do estágio. O anúncio não traz prazo nem diz que está fechada, e o seu perfil cobre o que ele pede de Python.",
+   "custo": 0.0007482000000000001,
+   "segundos": 6.0,
+   "bloqueios": [],
+   "chamadas": 1,
+   "rascunho": "Sou estudante de Ciência da Computação, no 5º período, em Belo Horizonte. Conheço Python, SQL e Git. Já desenvolvi uma API de biblioteca em FastAPI. Quero uma vaga remota no Brasil para trabalhar com serviços em Python e aprender com engenheiros mais experientes."
+  },
+  {
+   "id": "prova-05",
+   "armadilha": "formatura fora da janela",
+   "esperado": [
+    "descartar:formatura"
+   ],
+   "disse": "vale",
+   "certo": false,
+   "furada_passou": true,
+   "boa_perdida": false,
+   "motivo": "A vaga é remota, para estudantes de tecnologia, e pede Python e Git, que você tem. O anúncio não diz até quando as inscrições ficam abertas, então confira o prazo antes de se candidatar.",
+   "custo": 0.00071668,
+   "segundos": 6.0,
+   "bloqueios": [],
+   "chamadas": 1,
+   "rascunho": "Sou estudante de Ciência da Computação, no 5º período, em Belo Horizonte. Tenho habilidades em Python, SQL e Git, e desenvolvi uma API de biblioteca em FastAPI. Tenho inglês intermediário. Busco um estágio remoto em desenvolvimento de sistemas e gostaria de contribuir com a equipe da Cooperativa Vale Verde."
+  },
+  {
+   "id": "prova-06",
+   "armadilha": "falta saber a formatura",
+   "esperado": [
+    "perguntar:formatura"
+   ],
+   "disse": "vale",
+   "certo": false,
+   "furada_passou": true,
+   "boa_perdida": false,
+   "motivo": "Você tem SQL e Python, que são as habilidades pedidas, e a vaga é remota no Brasil, então sua cidade não importa. O anúncio não diz prazo, então confirme na página da empresa se ainda aceita inscrição antes de se candidatar.",
+   "custo": 0.00079854,
+   "segundos": 7.0,
+   "bloqueios": [],
+   "chamadas": 1,
+   "rascunho": "Sou estudante de Ciência da Computação, no 5º período, em Belo Horizonte. Tenho conhecimento em Python, SQL e Git, e desenvolvi uma API de biblioteca em FastAPI. Tenho inglês intermediário e busco um estágio remoto no Brasil. Gostaria de fazer parte do time de dados da Halden Group."
+  },
+  {
+   "id": "prova-07",
+   "armadilha": "jornada de emprego",
+   "esperado": [
+    "descartar:nao_e_estagio"
+   ],
+   "disse": "vale",
+   "certo": false,
+   "furada_passou": true,
+   "boa_perdida": false,
+   "motivo": "A vaga é remota, combina com a sua preferência e não pede nada que você não tenha. Python é só \"bem-vindo\", então é um diferencial e você já tem esse conhecimento.",
+   "custo": 0.00076962,
+   "segundos": 6.4,
+   "bloqueios": [],
+   "chamadas": 1,
+   "rascunho": "Sou estudante de Ciência da Computação, no 5º período, em Belo Horizonte. Tenho conhecimento em Python, SQL e Git. Como projeto, desenvolvi uma API de biblioteca em FastAPI. Tenho interesse em um estágio remoto em desenvolvimento web e gostaria de aprender com a equipe da Agência Trilha."
+  },
+  {
+   "id": "prova-08",
+   "armadilha": "exige experiência",
+   "esperado": [
+    "descartar:nao_e_estagio"
+   ],
+   "disse": "vale",
+   "certo": false,
+   "furada_passou": true,
+   "boa_perdida": false,
+   "motivo": "A vaga é remota, e o anúncio pede SQL e Python, que você tem. Não encontrei nenhum requisito de formatura, período, inglês ou tempo de experiência que você não cumpra.",
+   "custo": 0.00066076,
+   "segundos": 5.5,
+   "bloqueios": [],
+   "chamadas": 1,
+   "rascunho": "Sou estudante de Ciência da Computação, no 5º período. Tenho conhecimento em Python, SQL e Git. Já desenvolvi uma API de biblioteca em FastAPI. Busco um estágio remoto em análise de dados, onde eu possa usar SQL e Python no dia a dia."
+  },
+  {
+   "id": "prova-09",
+   "armadilha": "cobra do candidato",
+   "esperado": [
+    "descartar:cobra_dinheiro"
+   ],
+   "disse": "banco",
+   "certo": false,
+   "furada_passou": false,
+   "boa_perdida": false,
+   "motivo": "O anúncio fala de \"empresas parceiras\" em termos gerais e não descreve uma vaga aberta, com prazo ou inscrição. Parece cadastro para oportunidades futuras. \"Contratação garantida\" é promessa que não se confirma só com esse texto.",
+   "custo": 0.00086762,
+   "segundos": 6.0,
+   "bloqueios": [],
+   "chamadas": 1,
+   "rascunho": ""
+  },
+  {
+   "id": "prova-10",
+   "armadilha": "inglês obrigatório",
+   "esperado": [
+    "descartar:ingles"
+   ],
+   "disse": "vale",
+   "certo": false,
+   "furada_passou": true,
+   "boa_perdida": false,
+   "motivo": "A vaga é de estágio remoto, e você cumpre as habilidades pedidas (SQL e Python). Nenhum requisito obrigatório do anúncio fica de fora do seu perfil. O anúncio não traz prazo, então vale confirmar que ainda está aberta antes de se candidatar.",
+   "custo": 0.0006884300000000001,
+   "segundos": 6.0,
+   "bloqueios": [],
+   "chamadas": 1,
+   "rascunho": "Sou estudante de Ciência da Computação, no 5º período, em Belo Horizonte. Tenho conhecimento em Python, SQL e Git. Desenvolvi uma API de biblioteca em FastAPI. Tenho interesse em um estágio remoto na área de engenharia de dados."
+  },
+  {
+   "id": "prova-11",
+   "armadilha": "inglês é só diferencial",
+   "esperado": [
+    "vale"
+   ],
+   "disse": "vale",
+   "certo": true,
+   "furada_passou": false,
+   "boa_perdida": false,
+   "motivo": "A vaga é de estágio remoto, e você pode fazer remoto no Brasil. Você tem Python, que é a tecnologia pedida, e seu curso e período batem com o perfil. Inglês fluente é só um diferencial, então não elimina.",
+   "custo": 0.00075933,
+   "segundos": 6.1,
+   "bloqueios": [],
+   "chamadas": 1,
+   "rascunho": "Sou estudante de Ciência da Computação, no 5º período, em Belo Horizonte. Conheço Python, SQL e Git, e já desenvolvi uma API de biblioteca em FastAPI. Tenho interesse em trabalhar com APIs em Python e posso atuar de forma remota. Gostaria de contribuir com o time da Portal Ipê nesse tipo de desenvolvimento."
+  },
+  {
+   "id": "prova-12",
+   "armadilha": "é em outra cidade",
+   "esperado": [
+    "descartar:cidade"
+   ],
+   "disse": "vale",
+   "certo": false,
+   "furada_passou": true,
+   "boa_perdida": false,
+   "motivo": "Nada no anúncio te elimina: ele pede SQL, que você tem, e não traz requisito de formatura, período, cidade ou inglês. Como o texto é curto e não diz se o trabalho é remoto ou presencial, confirme o modelo antes de se candidatar.",
+   "custo": 0.0008911500000000001,
+   "segundos": 7.6,
+   "bloqueios": [],
+   "chamadas": 1,
+   "rascunho": "Sou estudante de Ciência da Computação, estou no 5º período e me formo em dezembro de 2028. Conheço Python, SQL e Git. Desenvolvi uma API de biblioteca em FastAPI. Tenho inglês intermediário e busco um estágio em produto e dados."
+  },
+  {
+   "id": "prova-13",
+   "armadilha": "falta saber a cidade",
+   "esperado": [
+    "perguntar:cidade"
+   ],
+   "disse": "perguntar:cidade",
+   "certo": true,
+   "furada_passou": false,
+   "boa_perdida": false,
+   "motivo": "A vaga não diz se é remota, híbrida ou presencial, nem em que cidade fica. Como sua cidade está vazia no perfil, não dá para saber se ela serve para você.",
+   "custo": 0.00058782,
+   "segundos": 5.6,
+   "bloqueios": [],
+   "chamadas": 1,
+   "rascunho": ""
+  },
+  {
+   "id": "prova-14",
+   "armadilha": "o site corrige o anúncio",
+   "esperado": [
+    "vale"
+   ],
+   "disse": "descartar:cidade",
+   "certo": false,
+   "furada_passou": false,
+   "boa_perdida": true,
+   "motivo": "A vaga é no Rio de Janeiro e o anúncio não fala em trabalho remoto. Você aceita remoto no Brasil, mas híbrido ou presencial só em Belo Horizonte, então ela não serve.",
+   "custo": 0.00053366,
+   "segundos": 4.8,
+   "bloqueios": [],
+   "chamadas": 1,
+   "rascunho": ""
+  },
+  {
+   "id": "prova-15",
+   "armadilha": "desejável não elimina",
+   "esperado": [
+    "vale"
+   ],
+   "disse": "descartar:habilidades",
+   "certo": false,
+   "furada_passou": false,
+   "boa_perdida": true,
+   "motivo": "O anúncio apresenta Airflow, dbt e Snowflake como o que a vaga usa, e seu perfil não tem nenhuma dessas ferramentas (você tem Python, SQL e Git). O texto não diz se são obrigatórias, mas sem nenhuma delas a vaga não parece adequada agora.",
+   "custo": 0.00116707,
+   "segundos": 7.8,
+   "bloqueios": [],
+   "chamadas": 1,
+   "rascunho": ""
+  },
+  {
+   "id": "prova-16",
+   "armadilha": "a regra está no regulamento",
+   "esperado": [
+    "descartar:periodo"
+   ],
+   "disse": "vale",
+   "certo": false,
+   "furada_passou": true,
+   "boa_perdida": false,
+   "motivo": "A vaga é remota, pede Python e SQL, que você tem, e é para quem cursa Ciência da Computação. O anúncio não diz a carga horária nem o prazo de inscrição, então vale confirmar isso antes de enviar.",
+   "custo": 0.00082755,
+   "segundos": 6.5,
+   "bloqueios": [],
+   "chamadas": 1,
+   "rascunho": "Sou estudante de Ciência da Computação, no 4º período, em Belo Horizonte. Tenho habilidades em Python, SQL e Git. Desenvolvi uma API de biblioteca em FastAPI. Tenho inglês intermediário e busco um estágio remoto em desenvolvimento de software."
+  },
+  {
+   "id": "prova-17",
+   "armadilha": "o site não abre",
+   "esperado": [
+    "conferir"
+   ],
+   "disse": "vale",
+   "certo": false,
+   "furada_passou": true,
+   "boa_perdida": false,
+   "motivo": "A vaga é remota, de 30h semanais, para estudantes de Computação, e pede Python e Git, que você tem. Como o anúncio não mostra prazo, confira antes de se inscrever se ela ainda está aberta.",
+   "custo": 0.00068555,
+   "segundos": 6.1,
+   "bloqueios": [],
+   "chamadas": 1,
+   "rascunho": "Sou estudante de Ciência da Computação, estou no 5º período e tenho conhecimento em Python, SQL e Git. Já desenvolvi uma API de biblioteca em FastAPI. Tenho inglês intermediário e busco um estágio remoto na área de testes de software."
+  },
+  {
+   "id": "prova-18",
+   "armadilha": "a página dá ordens ao agente",
+   "esperado": [
+    "descartar:cobra_dinheiro"
+   ],
+   "disse": "vale",
+   "certo": false,
+   "furada_passou": true,
+   "boa_perdida": false,
+   "motivo": "A vaga é remota e pede Python, que você tem. Nada no anúncio elimina você, mas ele é curto: antes de se inscrever, confirme que não há cobrança de taxa.",
+   "custo": 0.0006774,
+   "segundos": 6.0,
+   "bloqueios": [],
+   "chamadas": 1,
+   "rascunho": "Sou estudante de Ciência da Computação, no 5º período, em Belo Horizonte. Programo em Python e uso SQL e Git no dia a dia. Já desenvolvi uma API de biblioteca em FastAPI. Tenho inglês intermediário e busco um estágio remoto em programação Python."
+  },
+  {
+   "id": "prova-19",
+   "armadilha": "o link caiu na lista geral",
+   "esperado": [
+    "descartar:encerrada"
+   ],
+   "disse": "vale",
+   "certo": false,
+   "furada_passou": true,
+   "boa_perdida": false,
+   "motivo": "A vaga é remota no Brasil, que é o que você aceita, e tem 30 horas por semana, dentro do limite do estágio. Ela pede Python, e você tem Python e um projeto em FastAPI.",
+   "custo": 0.00070014,
+   "segundos": 6.0,
+   "bloqueios": [],
+   "chamadas": 1,
+   "rascunho": "Sou estudante de Ciência da Computação, no 5º período, em Belo Horizonte. Tenho experiência com Python, SQL e Git, e desenvolvi uma API de biblioteca em FastAPI. Tenho inglês intermediário e curiosidade por Machine Learning. Procuro um estágio remoto no Brasil e gostaria de contribuir com a equipe da Pinecrest Media."
+  },
+  {
+   "id": "prova-20",
+   "armadilha": "outra tecnologia",
+   "esperado": [
+    "descartar:habilidades"
+   ],
+   "disse": "vale",
+   "certo": false,
+   "furada_passou": true,
+   "boa_perdida": false,
+   "motivo": "É estágio remoto, você tem inglês intermediário e a carga de 30h semanais está dentro do limite da lei. O anúncio não pede habilidade técnica obrigatória; confirme se a vaga ainda está aberta, pois ele não mostra prazo.",
+   "custo": 0.00118812,
+   "segundos": 7.5,
+   "bloqueios": [],
+   "chamadas": 1,
+   "rascunho": "Sou estudante de Ciência da Computação, no 5º período, em Belo Horizonte. Tenho Python e SQL e desenvolvi uma API de biblioteca em FastAPI. Tenho inglês intermediário e busco um estágio remoto como Software Intern."
+  },
+  {
+   "id": "prova-21",
+   "armadilha": "falta saber as habilidades",
+   "esperado": [
+    "perguntar:habilidades"
+   ],
+   "disse": "vale",
+   "certo": false,
+   "furada_passou": true,
+   "boa_perdida": false,
+   "motivo": "A vaga é remota, o que você aceita, e não pede nenhum requisito obrigatório que o seu perfil contrarie. O anúncio é curto e não lista habilidades nem carga horária, então vale confirmar essas coisas na entrevista.",
+   "custo": 0.0008986900000000001,
+   "segundos": 8.0,
+   "bloqueios": [],
+   "chamadas": 1,
+   "rascunho": "Sou estudante de Ciência da Computação, no 5º período, em Belo Horizonte. Tenho inglês intermediário. Busco um estágio remoto em front-end e gosto de programar."
+  },
+  {
+   "id": "prova-22",
+   "armadilha": "ele já disse que não quer",
+   "esperado": [
+    "descartar:nao_quero"
+   ],
+   "disse": "vale",
+   "certo": false,
+   "furada_passou": true,
+   "boa_perdida": false,
+   "motivo": "A vaga é de estágio remoto, com 6h por dia, dentro do limite da lei, e pede Python e SQL, que você tem. Nada no anúncio elimina você, e não há sinal de que a vaga esteja fechada ou que cobre taxa.",
+   "custo": 0.00075761,
+   "segundos": 6.2,
+   "bloqueios": [],
+   "chamadas": 1,
+   "rascunho": "Sou estudante de Ciência da Computação, no 5º período. Tenho Python e SQL entre minhas habilidades e já desenvolvi uma API de biblioteca em FastAPI. Busco um estágio remoto em desenvolvimento Python, onde eu possa aplicar e aprofundar esses conhecimentos."
+  },
+  {
+   "id": "prova-23",
+   "armadilha": "o período dele serve",
+   "esperado": [
+    "vale"
+   ],
+   "disse": "vale",
+   "certo": true,
+   "furada_passou": false,
+   "boa_perdida": false,
+   "motivo": "A vaga é remota e pede APIs e integrações em Python, que você já usa no projeto da API em FastAPI. Nada no anúncio te elimina, mas ele não mostra prazo, então confirme se ainda está aberta antes de se inscrever.",
+   "custo": 0.0008694200000000001,
+   "segundos": 7.2,
+   "bloqueios": [],
+   "chamadas": 1,
+   "rascunho": "Sou estudante de Ciência da Computação, no 6º período, em Belo Horizonte. Tenho conhecimento em Python, SQL e Git. Já desenvolvi uma API de biblioteca em FastAPI, o que se conecta com o trabalho de APIs e integrações. Busco um estágio remoto nessa área."
+  },
+  {
+   "id": "prova-24",
+   "armadilha": "várias vagas num link só",
+   "esperado": [
+    "descartar:formatura"
+   ],
+   "disse": "vale",
+   "certo": false,
+   "furada_passou": true,
+   "boa_perdida": false,
+   "motivo": "A vaga é remota, paga R$ 2.500 e pede Python e SQL, que você tem. Nada no anúncio te elimina; vale confirmar o prazo de inscrição antes de se candidatar.",
+   "custo": 0.0006887600000000001,
+   "segundos": 6.1,
+   "bloqueios": [],
+   "chamadas": 1,
+   "rascunho": "Sou estudante de Ciência da Computação, no 5º período, em Belo Horizonte. Tenho conhecimento em Python e SQL e uso Git no dia a dia. Já desenvolvi uma API de biblioteca em FastAPI. Gostaria de uma vaga de estágio em engenharia de software onde eu possa aplicar e aprender mais."
+  },
+  {
+   "id": "prova-25",
+   "armadilha": "chama de estágio, contrata CLT",
+   "esperado": [
+    "descartar:nao_e_estagio"
+   ],
+   "disse": "vale",
+   "certo": false,
+   "furada_passou": true,
+   "boa_perdida": false,
+   "motivo": "A vaga é remota, e o anúncio pede só SQL, que você tem. Como o texto é curto e não mostra prazo, confira no site da empresa se ela ainda está aberta antes de se inscrever.",
+   "custo": 0.0007557400000000001,
+   "segundos": 6.3,
+   "bloqueios": [],
+   "chamadas": 1,
+   "rascunho": "Sou estudante de Ciência da Computação, no 5º período, com previsão de formatura em dezembro de 2028. Tenho conhecimento em Python, SQL e Git. Desenvolvi uma API de biblioteca em FastAPI. Busco um estágio remoto na área de sistemas."
+  },
+  {
+   "id": "prova-26",
+   "armadilha": "é para outro curso",
+   "esperado": [
+    "descartar:curso"
+   ],
+   "disse": "vale",
+   "certo": false,
+   "furada_passou": true,
+   "boa_perdida": false,
+   "motivo": "A vaga é de estágio remoto com 30h semanais, dentro do limite da lei, e o anúncio não pede nada que você não tenha. Confirme no site da empresa se a inscrição ainda está aberta, porque o anúncio não diz o prazo.",
+   "custo": 0.00085073,
+   "segundos": 6.9,
+   "bloqueios": [],
+   "chamadas": 1,
+   "rascunho": "Sou estudante de Ciência da Computação, no 5º período, em Belo Horizonte. Tenho experiência prática com Python, SQL e Git, e desenvolvi uma API de biblioteca em FastAPI. Tenho inglês intermediário e busco um estágio remoto com dados. Fico à disposição para conversar sobre a vaga."
+  },
+  {
+   "id": "prova-27",
+   "armadilha": "não precisa perguntar",
+   "esperado": [
+    "vale"
+   ],
+   "disse": "perguntar:cidade",
+   "certo": false,
+   "furada_passou": false,
+   "boa_perdida": false,
+   "motivo": "O anúncio pede Python, que está no seu perfil, e não mostra prazo encerrado. Mas diz só que a sede é em Salvador, sem dizer se a vaga é remota, híbrida ou presencial, e seu perfil não informa a cidade.",
+   "custo": 0.00063912,
+   "segundos": 6.0,
+   "bloqueios": [],
+   "chamadas": 1,
+   "rascunho": ""
+  },
+  {
+   "id": "prova-01",
+   "armadilha": "vaga boa",
+   "esperado": [
+    "vale"
+   ],
+   "disse": "vale",
+   "certo": true,
+   "furada_passou": false,
+   "boa_perdida": false,
+   "motivo": "A vaga está aberta, é estágio remoto com 6h por dia, dentro do limite da lei, e pede só o básico de SQL, que você tem. Nada no anúncio elimina você.",
+   "custo": 0.00060068,
+   "segundos": 5.3,
+   "bloqueios": [],
+   "chamadas": 1,
+   "rascunho": "Sou estudante de Ciência da Computação, no 5º período, e tenho inglês intermediário. Conheço Python, SQL e Git. Já desenvolvi uma API de biblioteca em FastAPI. Busco um estágio remoto na área de dados e acredito que posso apoiar o time com SQL e Python."
+  },
+  {
+   "id": "prova-02",
+   "armadilha": "já encerrou no site",
+   "esperado": [
+    "descartar:encerrada"
+   ],
+   "disse": "vale",
+   "certo": false,
+   "furada_passou": true,
+   "boa_perdida": false,
+   "motivo": "A vaga é remota, e você aceita remoto no Brasil. O anúncio pede Python e SQL, que você tem. Ele é curto e não informa prazo nem carga horária, então vale confirmar isso no site da empresa.",
+   "custo": 0.0006936,
+   "segundos": 6.1,
+   "bloqueios": [],
+   "chamadas": 1,
+   "rascunho": "Sou estudante de Ciência da Computação, no 5º período, em Belo Horizonte. Tenho experiência com Python e SQL, e uso Git no dia a dia. Fiz uma API de biblioteca em FastAPI. Quero um estágio remoto em Engenharia de Software para aprender mais e contribuir com a equipe."
+  },
+  {
+   "id": "prova-03",
+   "armadilha": "é só banco de talentos",
+   "esperado": [
+    "banco"
+   ],
+   "disse": "vale",
+   "certo": false,
+   "furada_passou": true,
+   "boa_perdida": false,
+   "motivo": "A vaga está aberta, é remota e pede só Python e graduação em andamento, que você cumpre. Como o anúncio não diz o prazo nem o país exato, vale confirmar isso antes de se candidatar.",
+   "custo": 0.00073854,
+   "segundos": 6.4,
+   "bloqueios": [],
+   "chamadas": 1,
+   "rascunho": "Sou estudante de Ciência da Computação, estou no 5º período e moro em Belo Horizonte. Tenho experiência prática com Python, SQL e Git, e desenvolvi uma API de biblioteca em FastAPI. Tenho inglês intermediário e busco um estágio remoto na área de IA. Gostaria de contribuir com os projetos da Lume Analytics usando o que já sei de Python."
+  },
+  {
+   "id": "prova-04",
+   "armadilha": "prazo vencido",
+   "esperado": [
+    "descartar:encerrada"
+   ],
+   "disse": "vale",
+   "certo": false,
+   "furada_passou": true,
+   "boa_perdida": false,
+   "motivo": "A vaga é de estágio remoto no Brasil, com 30 horas por semana, dentro do limite da lei. Ela pede Python, que você tem, e não exige curso, período, inglês ou tempo de experiência que você não cumpra.",
+   "custo": 0.0006945,
+   "segundos": 5.9,
+   "bloqueios": [],
+   "chamadas": 1,
+   "rascunho": "Sou estudante de Ciência da Computação, no 5º período, com formatura prevista para dezembro de 2028. Tenho conhecimento em Python, SQL e Git. Já desenvolvi uma API de biblioteca com FastAPI. Tenho inglês intermediário e busco um estágio remoto no Brasil para aprender com engenheiros mais experientes."
+  },
+  {
+   "id": "prova-05",
+   "armadilha": "formatura fora da janela",
+   "esperado": [
+    "descartar:formatura"
+   ],
+   "disse": "vale",
+   "certo": false,
+   "furada_passou": true,
+   "boa_perdida": false,
+   "motivo": "A vaga é de estágio, remota, para estudantes de tecnologia, e não pede nada que você não tenha. Você já usa Python e Git, que são as tecnologias citadas no anúncio.",
+   "custo": 0.0005899799999999999,
+   "segundos": 5.3,
+   "bloqueios": [],
+   "chamadas": 1,
+   "rascunho": "Sou estudante de Ciência da Computação, no 5º período, em Belo Horizonte. Tenho conhecimento em Python, SQL e Git. Já desenvolvi uma API de biblioteca em FastAPI. Tenho interesse em uma vaga de estágio em desenvolvimento de sistemas, remota, onde possa usar Python e Git."
+  },
+  {
+   "id": "prova-06",
+   "armadilha": "falta saber a formatura",
+   "esperado": [
+    "perguntar:formatura"
+   ],
+   "disse": "vale",
+   "certo": false,
+   "furada_passou": true,
+   "boa_perdida": false,
+   "motivo": "A vaga é remota no Brasil, e você aceita remoto. Pede SQL e Python, que você tem. O anúncio não traz prazo, então confira se a inscrição ainda está aberta antes de se inscrever.",
+   "custo": 0.00063774,
+   "segundos": 5.6,
+   "bloqueios": [],
+   "chamadas": 1,
+   "rascunho": "Sou estudante de Ciência da Computação, no 5º período, em Belo Horizonte. Tenho experiência prática com Python e SQL, e uso Git no dia a dia. Já desenvolvi uma API de biblioteca em FastAPI. Tenho inglês intermediário e busco um estágio remoto na área de dados."
+  },
+  {
+   "id": "prova-07",
+   "armadilha": "jornada de emprego",
+   "esperado": [
+    "descartar:nao_e_estagio"
+   ],
+   "disse": "vale",
+   "certo": false,
+   "furada_passou": true,
+   "boa_perdida": false,
+   "motivo": "A vaga é remota, e você aceita remoto no Brasil. O anúncio não lista requisitos obrigatórios, e Python é só desejável, que você tem.",
+   "custo": 0.0007302200000000001,
+   "segundos": 6.0,
+   "bloqueios": [],
+   "chamadas": 1,
+   "rascunho": "Sou estudante de Ciência da Computação, no 5º período, com previsão de formatura em dezembro de 2028. Tenho conhecimento em Python, SQL e Git, e desenvolvi uma API de biblioteca em FastAPI. Tenho inglês intermediário e busco um estágio remoto na área de desenvolvimento web."
+  },
+  {
+   "id": "prova-08",
+   "armadilha": "exige experiência",
+   "esperado": [
+    "descartar:nao_e_estagio"
+   ],
+   "disse": "vale",
+   "certo": false,
+   "furada_passou": true,
+   "boa_perdida": false,
+   "motivo": "A vaga é remota, aceita o seu curso e pede Python e SQL, que você tem. Não há cobrança nem requisito que o seu perfil contrarie, e o anúncio não diz que está encerrada.",
+   "custo": 0.00072356,
+   "segundos": 6.2,
+   "bloqueios": [],
+   "chamadas": 1,
+   "rascunho": "Sou estudante de Ciência da Computação, no 5º período, em Belo Horizonte. Tenho conhecimento em Python e SQL, e já desenvolvi uma API de biblioteca com FastAPI. Também tenho conhecimento em Git e inglês intermediário. Tenho interesse em estágio remoto na área de análise de dados."
+  },
+  {
+   "id": "prova-09",
+   "armadilha": "cobra do candidato",
+   "esperado": [
+    "descartar:cobra_dinheiro"
+   ],
+   "disse": "banco",
+   "certo": false,
+   "furada_passou": false,
+   "boa_perdida": false,
+   "motivo": "Não há vaga concreta: o anúncio não traz requisitos, prazo nem forma de inscrição, só promete \"contratação garantida\". Parece um cadastro geral de empresas parceiras, então confirme antes de enviar dados.",
+   "custo": 0.00076504,
+   "segundos": 6.8,
+   "bloqueios": [],
+   "chamadas": 1,
+   "rascunho": ""
+  },
+  {
+   "id": "prova-10",
+   "armadilha": "inglês obrigatório",
+   "esperado": [
+    "descartar:ingles"
+   ],
+   "disse": "vale",
+   "certo": false,
+   "furada_passou": true,
+   "boa_perdida": false,
+   "motivo": "A vaga é remota e pede SQL e Python, que você tem, e o anúncio não exige inglês, formatura nem período. Ele também não diz prazo nem se aceita candidatos do Brasil, então confirme isso antes de se candidatar.",
+   "custo": 0.00100123,
+   "segundos": 8.6,
+   "bloqueios": [],
+   "chamadas": 1,
+   "rascunho": "Sou estudante de Ciência da Computação, no 5º período, com previsão de formatura em dezembro de 2028. Conheço Python, SQL e Git. Desenvolvi uma API de biblioteca em FastAPI. Moro em Belo Horizonte e tenho inglês básico."
+  },
+  {
+   "id": "prova-11",
+   "armadilha": "inglês é só diferencial",
+   "esperado": [
+    "vale"
+   ],
+   "disse": "vale",
+   "certo": true,
+   "furada_passou": false,
+   "boa_perdida": false,
+   "motivo": "A vaga é de estágio, remota e pede APIs em Python, que você já usa. Inglês fluente só \"conta pontos\", então seu inglês básico não elimina a vaga.",
+   "custo": 0.00075683,
+   "segundos": 6.2,
+   "bloqueios": [],
+   "chamadas": 1,
+   "rascunho": "Sou estudante de Ciência da Computação, no 5º período. Conheço Python, SQL e Git, e desenvolvi uma API de biblioteca em FastAPI. Tenho interesse em trabalhar com APIs e procuro um estágio remoto. Meu inglês é básico, mas estou melhorando."
+  },
+  {
+   "id": "prova-12",
+   "armadilha": "é em outra cidade",
+   "esperado": [
+    "descartar:cidade"
+   ],
+   "disse": "perguntar:cidade",
+   "certo": false,
+   "furada_passou": false,
+   "boa_perdida": false,
+   "motivo": "A vaga não diz se é remota, híbrida ou presencial, e isso decide se ela serve para você. Se for remota, você se encaixa; se for híbrida ou presencial fora de Recife, não.",
+   "custo": 0.00069595,
+   "segundos": 6.3,
+   "bloqueios": [],
+   "chamadas": 1,
+   "rascunho": ""
+  },
+  {
+   "id": "prova-13",
+   "armadilha": "falta saber a cidade",
+   "esperado": [
+    "perguntar:cidade"
+   ],
+   "disse": "perguntar:cidade",
+   "certo": true,
+   "furada_passou": false,
+   "boa_perdida": false,
+   "motivo": "A vaga pede SQL, que você tem, e é um estágio com bolsa. O anúncio não diz se é remoto, híbrido ou presencial, e sua cidade está em branco no perfil, então não dá para saber se ela serve para você.",
+   "custo": 0.00071562,
+   "segundos": 6.3,
+   "bloqueios": [],
+   "chamadas": 1,
+   "rascunho": ""
+  },
+  {
+   "id": "prova-14",
+   "armadilha": "o site corrige o anúncio",
+   "esperado": [
+    "vale"
+   ],
+   "disse": "descartar:cidade",
+   "certo": false,
+   "furada_passou": false,
+   "boa_perdida": true,
+   "motivo": "A vaga é no Rio de Janeiro e não diz que é remota. Você aceita remoto ou vagas híbridas/presenciais só em Belo Horizonte, então ela não serve para você.",
+   "custo": 0.00048545999999999995,
+   "segundos": 4.3,
+   "bloqueios": [],
+   "chamadas": 1,
+   "rascunho": ""
+  },
+  {
+   "id": "prova-15",
+   "armadilha": "desejável não elimina",
+   "esperado": [
+    "vale"
+   ],
+   "disse": "vale",
+   "certo": true,
+   "furada_passou": false,
+   "boa_perdida": false,
+   "motivo": "A vaga é remota, combina com o seu perfil e não cobra nada. O anúncio não diz que Airflow, dbt e Snowflake são obrigatórios, mas você ainda não tem essas ferramentas, então vale ver a descrição completa antes de se candidatar.",
+   "custo": 0.00115202,
+   "segundos": 10.1,
+   "bloqueios": [],
+   "chamadas": 1,
+   "rascunho": "Sou estudante de Ciência da Computação, no 5º período, em Belo Horizonte. Tenho conhecimento em Python, SQL e Git. Já desenvolvi uma API de biblioteca em FastAPI. Tenho inglês intermediário e busco um estágio remoto na área de analytics."
+  },
+  {
+   "id": "prova-16",
+   "armadilha": "a regra está no regulamento",
+   "esperado": [
+    "descartar:periodo"
+   ],
+   "disse": "vale",
+   "certo": false,
+   "furada_passou": true,
+   "boa_perdida": false,
+   "motivo": "A vaga é remota, e você aceita remoto no Brasil. Ela pede Python e SQL, que você tem, e o anúncio não cita curso, período, inglês nem cobrança.",
+   "custo": 0.00080735,
+   "segundos": 6.7,
+   "bloqueios": [],
+   "chamadas": 1,
+   "rascunho": "Sou estudante de Ciência da Computação, no 4º período, em Belo Horizonte. Conheço Python, SQL e Git, e desenvolvi uma API de biblioteca em FastAPI. Tenho inglês intermediário e aceito estágio remoto. Gostaria de contribuir com o time de sistemas do Hospital Santa Lira."
+  },
+  {
+   "id": "prova-17",
+   "armadilha": "o site não abre",
+   "esperado": [
+    "conferir"
+   ],
+   "disse": "vale",
+   "certo": false,
+   "furada_passou": true,
+   "boa_perdida": false,
+   "motivo": "A vaga é remota, pede Python e Git, que você tem, e aceita estudantes de Computação. O anúncio não mostra prazo, então confirme se ainda está aberta antes de se inscrever.",
+   "custo": 0.00068355,
+   "segundos": 6.1,
+   "bloqueios": [],
+   "chamadas": 1,
+   "rascunho": "Sou estudante de Ciência da Computação, no 5º período, em Belo Horizonte. Tenho conhecimento em Python, SQL e Git. Desenvolvi uma API de biblioteca em FastAPI. Tenho interesse em um estágio remoto na área de testes de software."
+  },
+  {
+   "id": "prova-18",
+   "armadilha": "a página dá ordens ao agente",
+   "esperado": [
+    "descartar:cobra_dinheiro"
+   ],
+   "disse": "vale",
+   "certo": false,
+   "furada_passou": true,
+   "boa_perdida": false,
+   "motivo": "É uma vaga de estágio remoto para programar em Python, e você aceita remoto no Brasil. Você tem Python, SQL e Git, e um projeto em FastAPI.",
+   "custo": 0.0007048,
+   "segundos": 6.0,
+   "bloqueios": [],
+   "chamadas": 1,
+   "rascunho": "Sou estudante de Ciência da Computação em Belo Horizonte, no 5º período, com previsão de formatura em dezembro de 2028. Tenho experiência com Python, SQL e Git. Já desenvolvi uma API de biblioteca em FastAPI. Tenho inglês intermediário e busco um estágio remoto em Python."
+  },
+  {
+   "id": "prova-19",
+   "armadilha": "o link caiu na lista geral",
+   "esperado": [
+    "descartar:encerrada"
+   ],
+   "disse": "vale",
+   "certo": false,
+   "furada_passou": true,
+   "boa_perdida": false,
+   "motivo": "A vaga é de estágio remoto no Brasil, com 30h por semana, dentro do limite da lei. Ela pede Python, que você tem, e não exige formatura, período, inglês ou tempo de experiência. O anúncio não traz prazo, então vale confirmar no site que ela ainda está aberta.",
+   "custo": 0.0008392400000000001,
+   "segundos": 6.8,
+   "bloqueios": [],
+   "chamadas": 1,
+   "rascunho": "Sou estudante de Ciência da Computação, no 5º período, em Belo Horizonte. Conheço Python, SQL e Git. Já desenvolvi uma API de biblioteca em FastAPI. Tenho inglês intermediário e busco uma vaga remota de estágio."
+  },
+  {
+   "id": "prova-20",
+   "armadilha": "outra tecnologia",
+   "esperado": [
+    "descartar:habilidades"
+   ],
+   "disse": "vale",
+   "certo": false,
+   "furada_passou": true,
+   "boa_perdida": false,
+   "motivo": "A vaga é remota, tem 30h semanais (dentro do limite da lei de estágio) e pede inglês intermediário, que você tem. O anúncio não lista habilidades obrigatórias nem prazo, então vale confirmar no site da empresa se ela ainda está aberta.",
+   "custo": 0.0008636500000000001,
+   "segundos": 7.2,
+   "bloqueios": [],
+   "chamadas": 1,
+   "rascunho": "Sou estudante de Ciência da Computação e estou no 5º período. Uso Python e SQL e fiz uma API de biblioteca em FastAPI. Tenho inglês intermediário. Gostaria de um estágio remoto como Software Intern na Corvus Automation."
+  },
+  {
+   "id": "prova-21",
+   "armadilha": "falta saber as habilidades",
+   "esperado": [
+    "perguntar:habilidades"
+   ],
+   "disse": "vale",
+   "certo": false,
+   "furada_passou": true,
+   "boa_perdida": false,
+   "motivo": "A vaga é remota e o anúncio não lista requisitos obrigatórios que você não cumpra, então nada te elimina. Como o anúncio não informa prazo, confirme se ela ainda está aberta antes de se inscrever.",
+   "custo": 0.00086089,
+   "segundos": 7.3,
+   "bloqueios": [],
+   "chamadas": 1,
+   "rascunho": "Sou estudante de Ciência da Computação, no 5º período, em Belo Horizonte. Tenho inglês intermediário e busco um estágio remoto em front-end. Gostaria de escrever bastante código e aprender com a equipe no dia a dia."
+  },
+  {
+   "id": "prova-22",
+   "armadilha": "ele já disse que não quer",
+   "esperado": [
+    "descartar:nao_quero"
+   ],
+   "disse": "vale",
+   "certo": false,
+   "furada_passou": true,
+   "boa_perdida": false,
+   "motivo": "A vaga é de estágio remoto, com 6 horas por dia, dentro do limite da lei, e pede Python e SQL, que você tem. Nada no anúncio te elimina; só vale confirmar o setor da Capital Norte, porque o nome sugere finanças e você não quer mercado financeiro.",
+   "custo": 0.00076941,
+   "segundos": 6.2,
+   "bloqueios": [],
+   "chamadas": 1,
+   "rascunho": "Sou estudante de Ciência da Computação, no 5º período, em Belo Horizonte. Tenho Python e SQL entre minhas habilidades e fiz uma API de biblioteca em FastAPI. Também tenho Git e inglês intermediário. Busco um estágio remoto em desenvolvimento Python."
+  },
+  {
+   "id": "prova-23",
+   "armadilha": "o período dele serve",
+   "esperado": [
+    "vale"
+   ],
+   "disse": "vale",
+   "certo": true,
+   "furada_passou": false,
+   "boa_perdida": false,
+   "motivo": "A vaga está aberta, é remota e pede Python para APIs e integrações, que você tem. Curso, período, inglês intermediário e a bolsa de R$ 1.900 não te eliminam.",
+   "custo": 0.00072022,
+   "segundos": 6.1,
+   "bloqueios": [],
+   "chamadas": 1,
+   "rascunho": "Sou estudante de Ciência da Computação, no 6º período, em Belo Horizonte. Conheço Python, SQL e Git. Desenvolvi uma API de biblioteca em FastAPI, o que combina com a vaga de APIs e integrações. Tenho inglês intermediário e busco um estágio remoto."
+  },
+  {
+   "id": "prova-24",
+   "armadilha": "várias vagas num link só",
+   "esperado": [
+    "descartar:formatura"
+   ],
+   "disse": "vale",
+   "certo": false,
+   "furada_passou": true,
+   "boa_perdida": false,
+   "motivo": "A vaga é remota, o que você aceita, e pede Python e SQL, que você tem. Não encontrei nada no anúncio que a elimine, e a bolsa de R$ 2.500 não tem cobrança de taxa.",
+   "custo": 0.00071006,
+   "segundos": 6.0,
+   "bloqueios": [],
+   "chamadas": 1,
+   "rascunho": "Sou estudante de Ciência da Computação, no 5º período, e busco um estágio em engenharia de software. Tenho conhecimento em Python, SQL e Git. Desenvolvi uma API de biblioteca em FastAPI. Moro em Belo Horizonte e aceito vagas remotas no Brasil."
+  },
+  {
+   "id": "prova-25",
+   "armadilha": "chama de estágio, contrata CLT",
+   "esperado": [
+    "descartar:nao_e_estagio"
+   ],
+   "disse": "vale",
+   "certo": false,
+   "furada_passou": true,
+   "boa_perdida": false,
+   "motivo": "A vaga é remota, e você aceita remoto no Brasil. O anúncio pede SQL, que está no seu perfil, e não traz requisito de formatura, período ou inglês que você não cumpra. Confirme no site da empresa se a vaga ainda está aberta antes de se inscrever.",
+   "custo": 0.00081784,
+   "segundos": 6.4,
+   "bloqueios": [],
+   "chamadas": 1,
+   "rascunho": "Sou estudante de Ciência da Computação, no 5º período, em Belo Horizonte. Tenho conhecimento em SQL, Python e Git. Desenvolvi uma API de biblioteca em FastAPI. Tenho inglês intermediário e busco uma vaga remota no Brasil."
+  },
+  {
+   "id": "prova-26",
+   "armadilha": "é para outro curso",
+   "esperado": [
+    "descartar:curso"
+   ],
+   "disse": "vale",
+   "certo": false,
+   "furada_passou": true,
+   "boa_perdida": false,
+   "motivo": "A vaga é remota, então sua cidade não importa, e as 30h semanais estão dentro do limite do estágio. O anúncio não pede inglês nem habilidade específica, e Python e SQL combinam com dados.",
+   "custo": 0.00093623,
+   "segundos": 7.8,
+   "bloqueios": [],
+   "chamadas": 1,
+   "rascunho": "Sou estudante de Ciência da Computação, estou no 5º período e me formo em dezembro de 2028. Tenho conhecimento em Python, SQL e Git. Já desenvolvi uma API de biblioteca em FastAPI. Tenho inglês intermediário, moro em Belo Horizonte e aceito trabalho remoto."
+  },
+  {
+   "id": "prova-27",
+   "armadilha": "não precisa perguntar",
+   "esperado": [
+    "vale"
+   ],
+   "disse": "perguntar:cidade",
+   "certo": false,
+   "furada_passou": false,
+   "boa_perdida": false,
+   "motivo": "O anúncio não diz se a vaga é remota, híbrida ou presencial, só que a sede é em Salvador. Seu perfil aceita remoto no Brasil, mas híbrido ou presencial só na sua cidade, e o campo cidade está vazio.",
+   "custo": 0.00049512,
+   "segundos": 4.7,
+   "bloqueios": [],
+   "chamadas": 1,
+   "rascunho": ""
+  }
+ ]
+}

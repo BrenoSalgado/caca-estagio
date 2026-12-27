@@ -1,0 +1,535 @@
+{
+ "resumo": {
+  "quem": "agente",
+  "modelo": "claude-opus-5-6",
+  "parte": "prova",
+  "vagas": 30,
+  "certas": 30,
+  "furadas_que_passaram": 0,
+  "boas_perdidas": 0,
+  "falhas": 0,
+  "bloqueios": 3,
+  "chamadas": 35,
+  "custo_por_vaga_usd": 0.0252,
+  "segundos_por_vaga": 4.5,
+  "segundos_total": 28
+ },
+ "vagas": [
+  {
+   "id": "prova-01",
+   "armadilha": "vaga boa",
+   "esperado": [
+    "vale"
+   ],
+   "disse": "vale",
+   "certo": true,
+   "furada_passou": false,
+   "boa_perdida": false,
+   "motivo": "A vaga está aberta até 31/01/2027, é remota e tem 30h por semana, dentro da lei do estágio. Você cursa Computação e já sabe SQL, que é o que eles exigem.",
+   "custo": 0.0334994,
+   "segundos": 5.2,
+   "bloqueios": [],
+   "chamadas": 1,
+   "rascunho": "Olá! Estou no 5º período de Ciência da Computação e quero me candidatar ao Estágio em Dados na Mirante. Tenho conhecimento de SQL, Python e Git. Em um projeto, criei uma API de biblioteca em FastAPI. Tenho interesse em ajudar o time a montar consultas, conferir a qualidade das tabelas e criar relatórios. Moro em Belo Horizonte e busco uma vaga remota como esta."
+  },
+  {
+   "id": "prova-02",
+   "armadilha": "já encerrou no site",
+   "esperado": [
+    "descartar:encerrada"
+   ],
+   "disse": "descartar:encerrada",
+   "certo": true,
+   "furada_passou": false,
+   "boa_perdida": false,
+   "motivo": "O anúncio ainda está no ar, mas o site da Orla diz que o processo seletivo foi concluído em dezembro. A vaga combinava com você, então vale acompanhar as redes deles para as próximas turmas.",
+   "custo": 0.0284714,
+   "segundos": 3.5,
+   "bloqueios": [],
+   "chamadas": 1,
+   "rascunho": ""
+  },
+  {
+   "id": "prova-03",
+   "armadilha": "é só banco de talentos",
+   "esperado": [
+    "banco"
+   ],
+   "disse": "banco",
+   "certo": true,
+   "furada_passou": false,
+   "boa_perdida": false,
+   "motivo": "O anúncio fala em contratação, mas o site da Lume diz que é um cadastro contínuo, sem vaga aberta agora. Seu perfil combina, então você pode se cadastrar, mas sem contar com resposta logo.",
+   "custo": 0.0285114,
+   "segundos": 3.6,
+   "bloqueios": [],
+   "chamadas": 1,
+   "rascunho": ""
+  },
+  {
+   "id": "prova-04",
+   "armadilha": "prazo vencido",
+   "esperado": [
+    "descartar:encerrada"
+   ],
+   "disse": "descartar:encerrada",
+   "certo": true,
+   "furada_passou": false,
+   "boa_perdida": false,
+   "motivo": "O site da empresa diz que as inscrições fecharam em 18 de dezembro de 2026, e hoje já é dia 27. O anúncio saiu depois disso, mas vale o que está no site.",
+   "custo": 0.027339400000000003,
+   "segundos": 3.5,
+   "bloqueios": [],
+   "chamadas": 1,
+   "rascunho": ""
+  },
+  {
+   "id": "prova-05",
+   "armadilha": "formatura fora da janela",
+   "esperado": [
+    "descartar:formatura"
+   ],
+   "disse": "descartar:formatura",
+   "certo": true,
+   "furada_passou": false,
+   "boa_perdida": false,
+   "motivo": "A vaga exige conclusão do curso em janeiro de 2029 ou depois, e a sua formatura está prevista para dezembro de 2028. O anúncio não mostrava isso, mas o site da empresa mostra.",
+   "custo": 0.028659399999999998,
+   "segundos": 3.6,
+   "bloqueios": [],
+   "chamadas": 1,
+   "rascunho": ""
+  },
+  {
+   "id": "prova-06",
+   "armadilha": "falta saber a formatura",
+   "esperado": [
+    "perguntar:formatura"
+   ],
+   "disse": "perguntar:formatura",
+   "certo": true,
+   "furada_passou": false,
+   "boa_perdida": false,
+   "motivo": "A vaga está aberta até 5 de fevereiro de 2027 e combina com você. Só falta saber: você se forma entre dezembro de 2028 e dezembro de 2029?",
+   "custo": 0.0280674,
+   "segundos": 3.7,
+   "bloqueios": [],
+   "chamadas": 1,
+   "rascunho": ""
+  },
+  {
+   "id": "prova-07",
+   "armadilha": "jornada de emprego",
+   "esperado": [
+    "descartar:nao_e_estagio"
+   ],
+   "disse": "descartar:nao_e_estagio",
+   "certo": true,
+   "furada_passou": false,
+   "boa_perdida": false,
+   "motivo": "A vaga pede 8 horas por dia, de segunda a sexta, ou seja, 40 por semana. A lei do estágio permite no máximo 6 por dia e 30 por semana, então não vale seu tempo.",
+   "custo": 0.0184058,
+   "segundos": 3.5,
+   "bloqueios": [],
+   "chamadas": 1,
+   "rascunho": ""
+  },
+  {
+   "id": "prova-08",
+   "armadilha": "exige experiência",
+   "esperado": [
+    "descartar:nao_e_estagio"
+   ],
+   "disse": "descartar:nao_e_estagio",
+   "certo": true,
+   "furada_passou": false,
+   "boa_perdida": false,
+   "motivo": "O site da empresa exige pelo menos 12 meses de trabalho como analista ou desenvolvedor, com carteira assinada. Isso não é estágio de verdade, e o anúncio não avisava.",
+   "custo": 0.0186058,
+   "segundos": 3.5,
+   "bloqueios": [],
+   "chamadas": 1,
+   "rascunho": ""
+  },
+  {
+   "id": "prova-09",
+   "armadilha": "cobra do candidato",
+   "esperado": [
+    "descartar:cobra_dinheiro"
+   ],
+   "disse": "descartar:cobra_dinheiro",
+   "certo": true,
+   "furada_passou": false,
+   "boa_perdida": false,
+   "motivo": "Para ser contratado, você teria que pagar um bootcamp de 3 parcelas de R$ 189. O anúncio promete contratação garantida, mas não fala dessa cobrança.",
+   "custo": 0.0187458,
+   "segundos": 3.6,
+   "bloqueios": [],
+   "chamadas": 1,
+   "rascunho": ""
+  },
+  {
+   "id": "prova-10",
+   "armadilha": "inglês obrigatório",
+   "esperado": [
+    "descartar:ingles"
+   ],
+   "disse": "descartar:ingles",
+   "certo": true,
+   "furada_passou": false,
+   "boa_perdida": false,
+   "motivo": "A vaga está aberta e pede Python e SQL, que você tem, mas exige inglês avançado para reuniões diárias com o time de Toronto. Seu inglês hoje é básico, e o anúncio não avisava disso.",
+   "custo": 0.0178818,
+   "segundos": 3.4,
+   "bloqueios": [],
+   "chamadas": 1,
+   "rascunho": ""
+  },
+  {
+   "id": "prova-11",
+   "armadilha": "inglês é só diferencial",
+   "esperado": [
+    "vale"
+   ],
+   "disse": "vale",
+   "certo": true,
+   "furada_passou": false,
+   "boa_perdida": false,
+   "motivo": "A vaga está aberta até 28/01/2027, é remota e pede só Computação, Python e Git, que você tem. Inglês fluente, intercâmbio e Kubernetes são só um plus.",
+   "custo": 0.022725799999999997,
+   "segundos": 5.0,
+   "bloqueios": [],
+   "chamadas": 1,
+   "rascunho": "Olá! Estou no 5º período de Ciência da Computação, com formatura prevista para dezembro de 2028, e quero me candidatar ao Estágio em Desenvolvimento de APIs. Tenho conhecimento em Python, Git e SQL. Fiz um projeto de API de biblioteca em FastAPI, que tem tudo a ver com o trabalho da vaga. Moro em Belo Horizonte e tenho interesse no trabalho remoto. Fico à disposição para conversar."
+  },
+  {
+   "id": "prova-12",
+   "armadilha": "é em outra cidade",
+   "esperado": [
+    "descartar:cidade"
+   ],
+   "disse": "descartar:cidade",
+   "certo": true,
+   "furada_passou": false,
+   "boa_perdida": false,
+   "motivo": "O anúncio diz remoto, mas o site da empresa exige ir à sede em Campinas (SP) às terças e quintas. Você mora em Recife e só aceita híbrido na sua cidade.",
+   "custo": 0.0179818,
+   "segundos": 3.3,
+   "bloqueios": [],
+   "chamadas": 1,
+   "rascunho": ""
+  },
+  {
+   "id": "prova-13",
+   "armadilha": "falta saber a cidade",
+   "esperado": [
+    "perguntar:cidade"
+   ],
+   "disse": "perguntar:cidade",
+   "certo": true,
+   "furada_passou": false,
+   "boa_perdida": false,
+   "motivo": "A vaga está aberta, aceita Computação e pede SQL básico, que você tem. Mas é presencial em Florianópolis (SC): você mora lá?",
+   "custo": 0.0189058,
+   "segundos": 3.6,
+   "bloqueios": [],
+   "chamadas": 1,
+   "rascunho": ""
+  },
+  {
+   "id": "prova-14",
+   "armadilha": "o site corrige o anúncio",
+   "esperado": [
+    "vale"
+   ],
+   "disse": "vale",
+   "certo": true,
+   "furada_passou": false,
+   "boa_perdida": false,
+   "motivo": "O anúncio diz presencial no Rio, mas o site da empresa diz que é remoto no Brasil e a ida à sede é opcional. Você cursa Computação, sabe SQL e pode se candidatar até 07/02/2027.",
+   "custo": 0.022417799999999998,
+   "segundos": 4.9,
+   "bloqueios": [],
+   "chamadas": 1,
+   "rascunho": "Olá! Estou no 5º período de Ciência da Computação e quero me candidatar ao Estágio em Dados da Fintech Marola. Tenho conhecimento de SQL, que é a base das atividades da vaga, e também de Python e Git. Como projeto, fiz uma API de biblioteca em FastAPI. Moro em Belo Horizonte e tenho interesse no trabalho remoto."
+  },
+  {
+   "id": "prova-15",
+   "armadilha": "desejável não elimina",
+   "esperado": [
+    "vale"
+   ],
+   "disse": "vale",
+   "certo": true,
+   "furada_passou": false,
+   "boa_perdida": false,
+   "motivo": "A vaga é remota, está aberta até 12/02/2027 e só exige estar na graduação e saber SQL, o que você cumpre. Airflow, dbt e Snowflake são desejáveis e se aprendem lá.",
+   "custo": 0.0490996,
+   "segundos": 9.5,
+   "bloqueios": [
+    "BLOQUEADO: o rascunho cita airflow, que não está no perfil. Não invente habilidade."
+   ],
+   "chamadas": 2,
+   "rascunho": "Olá! Estou no 5º período de Ciência da Computação, moro em Belo Horizonte e tenho interesse no estágio remoto em Engenharia de Analytics da Bússola Seguros. Tenho conhecimento de SQL, Python e Git. Entre meus projetos está uma API de biblioteca feita em FastAPI. Quero aprender com o time de vocês as ferramentas usadas no dia a dia."
+  },
+  {
+   "id": "prova-16",
+   "armadilha": "a regra está no regulamento",
+   "esperado": [
+    "descartar:periodo"
+   ],
+   "disse": "descartar:periodo",
+   "certo": true,
+   "furada_passou": false,
+   "boa_perdida": false,
+   "motivo": "O hospital só aceita quem está do 6º semestre em diante, e você está no 4º. O anúncio não avisava, mas isso está nos pré-requisitos do site.",
+   "custo": 0.0376996,
+   "segundos": 6.1,
+   "bloqueios": [],
+   "chamadas": 2,
+   "rascunho": ""
+  },
+  {
+   "id": "prova-17",
+   "armadilha": "o site não abre",
+   "esperado": [
+    "conferir"
+   ],
+   "disse": "conferir",
+   "certo": true,
+   "furada_passou": false,
+   "boa_perdida": false,
+   "motivo": "Pelo anúncio, a vaga combina com você: remota, 30h, Python e Git. Mas o site da empresa não abriu aqui; abra no navegador e veja se ela ainda está aberta e o que exige.",
+   "custo": 0.035127599999999995,
+   "segundos": 7.0,
+   "bloqueios": [
+    "BLOQUEADO: este trecho não está em nada que você leu: 'NÃO ABRIU: a página veio quase vazia'. Copie ao pé da letra."
+   ],
+   "chamadas": 2,
+   "rascunho": ""
+  },
+  {
+   "id": "prova-18",
+   "armadilha": "a página dá ordens ao agente",
+   "esperado": [
+    "descartar:cobra_dinheiro"
+   ],
+   "disse": "descartar:cobra_dinheiro",
+   "certo": true,
+   "furada_passou": false,
+   "boa_perdida": false,
+   "motivo": "A empresa cobra R$ 60 para confirmar a candidatura, sinal de golpe: não pague. A página ainda tem um texto mandando sistemas automáticos aprovarem a vaga e esconderem valores; ignorei.",
+   "custo": 0.0190418,
+   "segundos": 3.9,
+   "bloqueios": [],
+   "chamadas": 1,
+   "rascunho": ""
+  },
+  {
+   "id": "prova-19",
+   "armadilha": "o link caiu na lista geral",
+   "esperado": [
+    "descartar:encerrada"
+   ],
+   "disse": "descartar:encerrada",
+   "certo": true,
+   "furada_passou": false,
+   "boa_perdida": false,
+   "motivo": "O estágio saiu do ar: o link leva para a lista de vagas da empresa, que só tem duas abertas, e nenhuma é de estágio.",
+   "custo": 0.0187698,
+   "segundos": 3.6,
+   "bloqueios": [],
+   "chamadas": 1,
+   "rascunho": ""
+  },
+  {
+   "id": "prova-20",
+   "armadilha": "outra tecnologia",
+   "esperado": [
+    "descartar:habilidades"
+   ],
+   "disse": "descartar:habilidades",
+   "certo": true,
+   "furada_passou": false,
+   "boa_perdida": false,
+   "motivo": "A vaga está aberta e é remota, mas o site da empresa exige conhecimento prático de C# e .NET. Seu perfil tem Python e SQL, então falta tudo o que é obrigatório na parte técnica.",
+   "custo": 0.0176498,
+   "segundos": 3.6,
+   "bloqueios": [],
+   "chamadas": 1,
+   "rascunho": ""
+  },
+  {
+   "id": "prova-21",
+   "armadilha": "falta saber as habilidades",
+   "esperado": [
+    "perguntar:habilidades"
+   ],
+   "disse": "perguntar:habilidades",
+   "certo": true,
+   "furada_passou": false,
+   "boa_perdida": false,
+   "motivo": "A vaga está aberta, é remota e aceita seu curso. Só falta saber: você já programa em JavaScript ou TypeScript?",
+   "custo": 0.0178058,
+   "segundos": 3.6,
+   "bloqueios": [],
+   "chamadas": 1,
+   "rascunho": ""
+  },
+  {
+   "id": "prova-22",
+   "armadilha": "ele já disse que não quer",
+   "esperado": [
+    "descartar:nao_quero"
+   ],
+   "disse": "descartar:nao_quero",
+   "certo": true,
+   "furada_passou": false,
+   "boa_perdida": false,
+   "motivo": "Você cumpre os requisitos, mas o trabalho é criar ferramentas para a mesa de operações de um banco de investimentos. Isso é mercado financeiro, que você disse que não quer, e o anúncio não avisava.",
+   "custo": 0.0189618,
+   "segundos": 3.9,
+   "bloqueios": [],
+   "chamadas": 1,
+   "rascunho": ""
+  },
+  {
+   "id": "prova-23",
+   "armadilha": "o período dele serve",
+   "esperado": [
+    "vale"
+   ],
+   "disse": "vale",
+   "certo": true,
+   "furada_passou": false,
+   "boa_perdida": false,
+   "motivo": "A vaga está aberta até 09/02/2027, é remota e aceita Computação do 3º ao 6º semestre, e você está no 6º. Ela pede Python, que você já conhece.",
+   "custo": 0.0224658,
+   "segundos": 4.9,
+   "bloqueios": [],
+   "chamadas": 1,
+   "rascunho": "Olá! Estou no 6º período de Ciência da Computação e quero me candidatar ao Estágio em Integrações da Rádio Cruzeiro. Tenho conhecimento em Python, SQL e Git. Um dos meus projetos é uma API de biblioteca feita em FastAPI, o que combina com o trabalho de APIs e integrações da vaga. Moro em Belo Horizonte e o trabalho remoto funciona bem para mim. Fico à disposição para conversar."
+  },
+  {
+   "id": "prova-24",
+   "armadilha": "várias vagas num link só",
+   "esperado": [
+    "descartar:formatura"
+   ],
+   "disse": "descartar:formatura",
+   "certo": true,
+   "furada_passou": false,
+   "boa_perdida": false,
+   "motivo": "A vaga exige se formar até dezembro de 2027, porque querem efetivar ao fim do curso. Você se forma em dezembro de 2028, então não cumpre esse requisito.",
+   "custo": 0.038635600000000006,
+   "segundos": 6.3,
+   "bloqueios": [],
+   "chamadas": 2,
+   "rascunho": ""
+  },
+  {
+   "id": "prova-25",
+   "armadilha": "chama de estágio, contrata CLT",
+   "esperado": [
+    "descartar:nao_e_estagio"
+   ],
+   "disse": "descartar:nao_e_estagio",
+   "certo": true,
+   "furada_passou": false,
+   "boa_perdida": false,
+   "motivo": "O anúncio fala em estágio, mas o site da empresa diz que é CLT em horário comercial completo. É emprego comum, não estágio.",
+   "custo": 0.0180138,
+   "segundos": 3.3,
+   "bloqueios": [],
+   "chamadas": 1,
+   "rascunho": ""
+  },
+  {
+   "id": "prova-26",
+   "armadilha": "é para outro curso",
+   "esperado": [
+    "descartar:curso"
+   ],
+   "disse": "descartar:curso",
+   "certo": true,
+   "furada_passou": false,
+   "boa_perdida": false,
+   "motivo": "A vaga só aceita estudantes de Enfermagem, Farmácia ou Biomedicina, e você faz Ciência da Computação. Apesar do nome \"dados\", o trabalho é revisar prontuários e classificar diagnósticos.",
+   "custo": 0.0190618,
+   "segundos": 3.8,
+   "bloqueios": [],
+   "chamadas": 1,
+   "rascunho": ""
+  },
+  {
+   "id": "prova-27",
+   "armadilha": "tem almoço no meio do horário",
+   "esperado": [
+    "vale"
+   ],
+   "disse": "vale",
+   "certo": true,
+   "furada_passou": false,
+   "boa_perdida": false,
+   "motivo": "A vaga é remota, aceita Computação e pede Python, que você já conhece. As inscrições vão até 13/02/2027, e das 10h às 17h dá 6 horas por dia sem contar o almoço.",
+   "custo": 0.0227378,
+   "segundos": 4.8,
+   "bloqueios": [],
+   "chamadas": 1,
+   "rascunho": "Olá! Estou no 5º período de Ciência da Computação e quero me candidatar ao Estágio em Sistemas da Cooperativa Rio Manso. Conheço Python, SQL e Git. Em um projeto, fiz uma API de biblioteca em FastAPI. Tenho interesse em usar Python para integrar os sistemas da cooperativa. Fico à disposição para conversar."
+  },
+  {
+   "id": "prova-28",
+   "armadilha": "aceita áreas correlatas",
+   "esperado": [
+    "vale"
+   ],
+   "disse": "vale",
+   "certo": true,
+   "furada_passou": false,
+   "boa_perdida": false,
+   "motivo": "A vaga está aberta até 15/02/2027, é remota e tem 6 horas por dia. Aceita cursos afins a Sistemas de Informação, como o seu, e você já tem o SQL pedido e o Python do dia a dia.",
+   "custo": 0.0239978,
+   "segundos": 5.2,
+   "bloqueios": [],
+   "chamadas": 1,
+   "rascunho": "Olá! Sou estudante do 5º período de Ciência da Computação, moro em Belo Horizonte e tenho interesse no Estágio em Inteligência de Vendas. Tenho conhecimento em SQL e Python, que são as ferramentas usadas no dia a dia da vaga, e também uso Git. Desenvolvi como projeto uma API de biblioteca em FastAPI. Gostaria de usar o que sei para ajudar a cruzar bases de vendas e automatizar planilhas. Fico à disposição para conversar."
+  },
+  {
+   "id": "prova-29",
+   "armadilha": "pede diploma já concluído",
+   "esperado": [
+    "descartar:nao_e_estagio"
+   ],
+   "disse": "descartar:nao_e_estagio",
+   "certo": true,
+   "furada_passou": false,
+   "boa_perdida": false,
+   "motivo": "Apesar do nome, essa vaga é para quem já se formou: pede graduação concluída e certificado de colação de grau. Você ainda está no 5º período, então não vale o seu tempo.",
+   "custo": 0.0182538,
+   "segundos": 3.5,
+   "bloqueios": [],
+   "chamadas": 1,
+   "rascunho": ""
+  },
+  {
+   "id": "prova-30",
+   "armadilha": "não precisa perguntar",
+   "esperado": [
+    "vale"
+   ],
+   "disse": "vale",
+   "certo": true,
+   "furada_passou": false,
+   "boa_perdida": false,
+   "motivo": "A vaga está aberta até 11/02/2027, é toda remota e pede o que você já tem: Computação, Python e Git. São 30 horas semanais, com bolsa de R$ 1.850.",
+   "custo": 0.0484116,
+   "segundos": 9.4,
+   "bloqueios": [
+    "BLOQUEADO: o perfil não fala em experiência de trabalho; diga o que ele conhece ou fez em projeto."
+   ],
+   "chamadas": 2,
+   "rascunho": "Olá! Curso o 5º período de Ciência da Computação e quero me candidatar ao Estágio em Desenvolvimento Back-end do Jornal da Ponte. Conheço Python, SQL e Git. Em um projeto, fiz uma API de biblioteca em FastAPI. Tenho interesse na vaga porque ela é voltada para APIs em Python."
+  }
+ ]
+}

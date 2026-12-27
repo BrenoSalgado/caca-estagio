@@ -1,0 +1,10 @@
+# O que é seu não vai para o GitHub: perfil, vagas, decisões e candidaturas.
+dados/
+avaliacoes/*-suas-*
+__pycache__/
+# Anotações para a apresentação.
+PITCH.md
+FALA-LONGA.md
+ESTUDO.md
+# Ajuste do meu editor.
+.claude/

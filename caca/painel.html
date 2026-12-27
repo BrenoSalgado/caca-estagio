@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Caça-estágio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Caveat+Brush&display=swap">
+<style>
+/* Três tintas: preto é o que o mundo diz, vermelho é o agente, azul é você. O carimbo é o código barrando. */
+:root {
+  color-scheme: light;
+  --papel: #e9eaea; --folha: #f6f7f7; --tinta: #16181b; --cinza: #5b6067; --fio: #b9bdc1;
+  --vermelho: #cf1426; --azul: #1440c4; --marca-texto: #ffe95e;
+  --letra: "Archivo", "Bahnschrift", "Arial Narrow", sans-serif;
+  --mao: "Caveat Brush", "Segoe Print", "Comic Sans MS", cursive;
+}
+* { box-sizing: border-box; min-width: 0; }
+body { margin: 0; background: var(--papel); color: var(--tinta); font: 450 16px/1.45 var(--letra); font-stretch: 92%; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+h1, h2, h3, p { margin: 0; }
+:focus-visible { outline: 3px solid var(--azul); outline-offset: 2px; }
+[hidden] { display: none !important; }
+
+/* ---------- cabeçalho de jornal ---------- */
+header { padding: 14px clamp(16px, 3vw, 40px) 0; }
+.titulo { display: flex; flex-wrap: wrap; align-items: end; gap: 6px 28px; padding-bottom: 12px; }
+h1 { font-size: clamp(44px, 6.4vw, 84px); font-weight: 900; font-stretch: 66%; line-height: .84; letter-spacing: -.01em; }
+.edicao { flex: 1 1 300px; font-size: 15px; line-height: 1.35; }
+.edicao b { font-weight: 700; }
+.edicao .agente { color: var(--vermelho); font-weight: 700; }
+.edicao .voce { color: var(--azul); font-weight: 700; }
+.botoes { display: flex; flex-wrap: wrap; gap: 8px; }
+.botao { min-height: 44px; padding: 0 18px; border: 2px solid var(--tinta); border-radius: 3px; background: transparent; font-weight: 700; font-stretch: 85%; font-size: 17px; }
+.botao:hover { background: var(--tinta); color: var(--folha); }
+.botao.agente { border-color: var(--vermelho); background: var(--vermelho); color: #fff; }
+.botao.agente:hover { background: #a50d1c; border-color: #a50d1c; }
+.botao.voce { border-color: var(--azul); background: var(--azul); color: #fff; }
+.botao.voce:hover { background: #0e2f94; border-color: #0e2f94; }
+.botao:disabled { opacity: .45; cursor: default; }
+.regua { border-top: 5px solid var(--tinta); border-bottom: 1px solid var(--tinta); min-height: 34px; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 22px; margin-top: 0; padding: 5px 0; font-size: 15px; }
+.regua b { font-size: 19px; font-weight: 800; font-stretch: 75%; margin-right: 3px; }
+.regua .fim { margin-left: auto; }
+.aviso { background: var(--tinta); color: #fff; padding: 9px 14px; margin-top: 10px; border-radius: 3px; }
+
+/* ---------- perguntas: a parte que é sua ---------- */
+#perguntas { margin: 18px clamp(16px, 3vw, 40px) 0; padding: 16px 20px 18px; background: var(--folha); border: 2px solid var(--azul); border-radius: 4px; }
+#perguntas h2 { color: var(--azul); font: 400 30px/1 var(--mao); }
+#perguntas > p { margin: 4px 0 12px; max-width: 68ch; }
+.campos { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px 18px; align-items: end; }
+.campos label { display: block; font-weight: 700; font-stretch: 85%; line-height: 1.25; }
+.campos label span { display: block; font-weight: 450; font-size: 14px; color: var(--cinza); }
+.campos input, .campos select, dialog textarea { width: 100%; min-height: 44px; margin-top: 5px; padding: 8px 10px; background: #fff; border: 1.5px solid var(--tinta); border-radius: 3px; font-size: 16px; }
+.campos .botao { min-height: 44px; }
+
+/* ---------- classificados ---------- */
+main { padding: 6px clamp(16px, 3vw, 40px) 60px; }
+.secao { margin-top: 22px; }
+.secao h2 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; font-size: 27px; font-weight: 850; font-stretch: 70%; line-height: 1; padding-bottom: 7px; border-bottom: 2px solid var(--tinta); }
+.secao h2 small { font-size: 15px; font-weight: 450; font-stretch: 92%; color: var(--cinza); }
+.grade { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 262px), 1fr)); gap: 1px; }
+.vaga { position: relative; display: flex; flex-direction: column; min-height: 180px; padding: 17px 19px 16px; background: var(--papel); border: 0; box-shadow: 1px 0 var(--fio), 0 1px var(--fio); text-align: left; align-items: stretch; }
+.vaga:hover { background: var(--folha); }
+.vaga h3 { font-size: 20px; line-height: 1.08; font-weight: 800; font-stretch: 76%; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.vaga .onde { margin-top: 4px; font-size: 14.5px; color: var(--cinza); }
+.vaga .nota { margin-top: auto; padding-top: 9px; color: var(--vermelho); font-size: 15px; line-height: 1.32; }
+.vaga .nota .frase { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.mao { display: block; font: 400 27px/1.02 var(--mao); }
+.vaga .palavra { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.vaga .carimbo { flex: none; margin: 0; padding: 1px 6px 0; border-width: 2px; font-size: 13.5px; color: var(--tinta); transform: rotate(-3deg); }
+.vaga .sua { margin-top: 6px; color: var(--azul); }
+.vaga .sua .mao { font-size: 23px; }
+.vaga.fora h3, .vaga.fora .onde { opacity: .5; }
+.vaga.fila { opacity: .55; }
+.vaga.lendo { background: #fff; }
+.risco { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+.risco path { fill: none; stroke: var(--vermelho); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.risco.novo path { stroke-dasharray: var(--t); stroke-dashoffset: var(--t); animation: riscar .55s ease-out forwards; }
+.pensando::after { content: ""; display: inline-block; width: 1.1em; text-align: left; animation: pontos 1.2s steps(4) infinite; }
+@keyframes riscar { to { stroke-dashoffset: 0; } }
+@keyframes pontos { 25% { content: "."; } 50% { content: ".."; } 75% { content: "..."; } }
+.mais { margin-top: 10px; }
+/* ao vivo e no replay, a caçada inteira cabe numa tela */
+.compacta { grid-template-columns: repeat(auto-fill, minmax(min(100%, 185px), 1fr)); }
+.compacta .vaga { min-height: 116px; padding: 11px 13px 9px; }
+.compacta .vaga h3 { font-size: 16.5px; -webkit-line-clamp: 2; }
+.compacta .vaga .onde { font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 2px; }
+.compacta .vaga .nota { padding-top: 5px; font-size: 13.5px; }
+.compacta .vaga .nota .frase { display: none; }
+.compacta .mao { font-size: 22px; }
+.compacta .vaga .carimbo { font-size: 11.5px; padding: 0 5px; }
+.vazio { margin: 9vh auto; max-width: 620px; text-align: center; }
+.vazio .mao { font-size: 44px; color: var(--vermelho); margin-bottom: 12px; }
+.vazio p { font-size: 19px; }
+
+/* ---------- ficha da vaga ---------- */
+dialog { border: 0; padding: 0; background: var(--folha); color: var(--tinta); }
+dialog::backdrop { background: rgb(22 24 27 / .5); }
+#ficha { position: fixed; inset: 0 0 0 auto; width: min(620px, 100vw); height: 100dvh; max-height: none; max-width: none; margin: 0; overflow-y: auto; border-left: 5px solid var(--tinta); }
+#ficha .corpo { padding: 20px clamp(18px, 4vw, 30px) 50px; }
+#ficha h2 { font-size: 34px; line-height: 1; font-weight: 850; font-stretch: 72%; padding-right: 54px; }
+#ficha .onde { color: var(--cinza); margin: 6px 0 14px; }
+.fechar { position: absolute; top: 14px; right: 14px; width: 44px; height: 44px; border: 0; background: transparent; font-size: 30px; line-height: 1; }
+#ficha .veredito { color: var(--vermelho); padding: 14px 0; border-top: 1px solid var(--fio); }
+#ficha .veredito .mao { font-size: 40px; }
+#ficha .veredito p { font-size: 18px; margin-top: 4px; }
+#ficha h3 { margin: 22px 0 8px; font-size: 20px; font-weight: 800; font-stretch: 76%; }
+#ficha blockquote { margin: 0 0 8px; }
+mark { background: var(--marca-texto); color: inherit; padding: 1px 4px; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.acoes { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0; }
+a.botao { display: inline-flex; align-items: center; text-decoration: none; }
+a.botao:not(.voce, :hover) { color: var(--tinta); }
+#ficha a:not(.botao) { color: inherit; }
+#ficha textarea { color: var(--azul); min-height: 150px; resize: vertical; line-height: 1.45; font-size: 17px; }
+.seu { margin-top: 24px; padding: 16px 18px; border: 2px solid var(--azul); border-radius: 4px; }
+.seu h3 { margin-top: 0 !important; color: var(--azul); }
+.seu .linha { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 8px; }
+.seu select, .seu input { min-height: 44px; padding: 6px 10px; border: 1.5px solid var(--tinta); border-radius: 3px; background: #fff; flex: 1 1 190px; }
+.trilha { list-style: none; margin: 0; padding: 0; }
+.trilha li { position: relative; padding: 12px 0 12px 46px; border-top: 1px solid var(--fio); overflow-wrap: anywhere; }
+.trilha li > b { position: absolute; left: 0; top: 10px; width: 32px; font: 850 26px/1 var(--letra); font-stretch: 70%; }
+.trilha .pensou { color: var(--vermelho); }
+.trilha .fez { font-weight: 700; font-stretch: 85%; }
+.trilha .viu { font-size: 14.5px; color: var(--cinza); display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; white-space: pre-line; }
+.trilha .codigo .pensou { color: var(--cinza); }
+.carimbo { display: inline-block; margin: 6px 0 2px; padding: 3px 9px 2px; border: 3px solid var(--tinta); border-radius: 4px; font-weight: 900; font-stretch: 78%; font-size: 17px; transform: rotate(-1.5deg); }
+#perfil { width: min(720px, calc(100vw - 24px)); padding: 24px clamp(16px, 4vw, 30px); border-top: 5px solid var(--azul); }
+#perfil h2 { font: 400 34px/1 var(--mao); color: var(--azul); margin-bottom: 6px; }
+#perfil form { margin-top: 16px; }
+#perfil .largo { grid-column: 1 / -1; }
+#recado { position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%); background: var(--tinta); color: #fff; padding: 11px 18px; border-radius: 3px; max-width: calc(100vw - 32px); z-index: 9; }
+@media (max-width: 640px) { .compacta { grid-template-columns: 1fr 1fr; } .regua .fim { margin-left: 0; } .vaga { min-height: 0; } .botoes { width: 100%; } .botoes .agente { flex: 1; } }
+@media (prefers-reduced-motion: reduce) { .risco.novo path, .pensando::after { animation: none; stroke-dashoffset: 0; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="titulo">
+    <h1>Caça-estágio</h1>
+    <p class="edicao"><b id="data"></b><br>O <span class="agente">agente marca de vermelho</span>. <span class="voce">Você decide de azul</span>.</p>
+    <div class="botoes">
+      <button class="botao" id="abrir-perfil" type="button">Meu perfil</button>
+      <button class="botao" id="rever" type="button" hidden>Rever em 30 s</button>
+      <button class="botao agente" id="cacar" type="button">Caçar vagas</button>
+    </div>
+  </div>
+  <div class="regua" id="regua" aria-live="polite"></div>
+  <p class="aviso" id="aviso" role="status" hidden></p>
+</header>
+
+<section id="perguntas" hidden>
+  <h2>O agente precisa saber</h2>
+  <p>Ele não chuta. Responda o que souber, e ele reavalia só as vagas que dependem disso.</p>
+  <form class="campos" id="form-perguntas"></form>
+</section>
+
+<main id="vagas"></main>
+
+<dialog id="ficha" aria-labelledby="ficha-titulo"><button class="fechar" type="button" aria-label="Fechar">×</button><div class="corpo"></div></dialog>
+<dialog id="perfil" aria-labelledby="perfil-titulo">
+  <h2 id="perfil-titulo">Meu perfil</h2>
+  <p>Nome, e-mail e telefone ficam de fora: o agente não precisa deles. O que ficar em branco conta como "não sei".</p>
+  <form class="campos" id="form-perfil"></form>
+</dialog>
+<p id="recado" role="status" hidden></p>
+
+<script>
+{
+const $ = s => document.querySelector(s);
+const cria = (tag, classe, texto) => { const e = document.createElement(tag); if (classe) e.className = classe; if (texto != null) e.textContent = texto; return e; };
+
+/* ---------- vocabulário ---------- */
+const GRUPOS = [
+  ["vale", "Vale se candidatar", "o agente leu o site da empresa e não achou impedimento"],
+  ["perguntar", "Depende de você", "falta um dado seu para decidir"],
+  ["conferir", "Veja você", "o site da empresa não abriu para o agente"],
+  ["banco", "Banco de talentos", "sem vaga aberta agora, mas dá para se cadastrar"],
+  ["descartar", "Riscadas", "o motivo está em cada uma"],
+];
+const VEREDITO = { vale: "Vale!", perguntar: "Depende", conferir: "Não abriu", banco: "Banco de talentos",
+  encerrada: "Já fechou", cobra_dinheiro: "Cobra de você!", nao_e_estagio: "Isso é emprego", curso: "É de outra área",
+  nao_quero: "Você não quer", formatura: "Formatura não bate", periodo: "Período não bate", cidade: "É longe",
+  ingles: "Inglês acima do seu", habilidades: "Pede outra coisa" };
+const NIVEIS = ["nenhum", "básico", "intermediário", "avançado", "fluente"];
+const CAMPOS = {
+  cidade: ["Em que cidade você mora?", "text", "Ex.: Campinas"],
+  formatura: ["Quando você se forma?", "month", ""],
+  periodo: ["Em que período você está?", "number", "Ex.: 4"],
+  ingles: ["Como é seu inglês?", "select", ""],
+  habilidades: ["O que você sabe usar?", "text", "Ex.: Python, SQL, Git"],
+  curso: ["Qual é o seu curso?", "text", ""],
+  projetos: ["Que projetos você já fez?", "text", "Separe com ponto e vírgula"],
+  aceita: ["Que tipo de vaga você aceita?", "text", ""],
+  nao_quero: ["O que você não quer?", "text", "Ex.: suporte técnico"],
+};
+
+/* ---------- estado ---------- */
+let mundo = { vagas: [], perfil: {}, perguntas: {}, avisos: [], placar: {} };
+let passos = [], replay = null, aberta = null, todas = new Set(), marcadas = new Set(), primeira = true;
+
+async function pedir(rota, corpo) {
+  const r = await fetch(rota, corpo && { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(corpo) });
+  const j = await r.json();
+  if (!r.ok) throw new Error(j.erro || "Algo deu errado");
+  return j;
+}
+function recado(texto) {
+  $("#recado").textContent = texto; $("#recado").hidden = false;
+  clearTimeout(recado.t); recado.t = setTimeout(() => $("#recado").hidden = true, 4500);
+}
+async function agir(rota, corpo, aviso) {
+  try { const r = await pedir(rota, corpo); if (aviso) recado(aviso); await atualizar(); return r; }
+  catch (e) { recado(e.message); }
+}
+
+/* ---------- desenho à mão: cada vaga tem um traço próprio, sempre o mesmo ---------- */
+function sorteio(texto) { let h = 7; for (const c of texto) h = (h * 31 + c.charCodeAt(0)) >>> 0; return () => (h = (h * 1664525 + 1013904223) >>> 0) / 4294967296; }
+function traco(tipo, chave, l, a) {
+  const r = sorteio(chave), j = n => (r() - .5) * 2 * n, p = (x, y) => `${(x + j(5)).toFixed(1)} ${(y + j(4)).toFixed(1)}`;
+  if (tipo === "vale") return `M ${p(l * .3, 6)} C ${p(l * .96, -2)}, ${p(l, 2)}, ${p(l - 6, a * .5)} S ${p(l * .97, a)}, ${p(l * .46, a - 4)} S ${p(2, a)}, ${p(6, a * .45)} S ${p(4, 6)}, ${p(l * .6, 9)}`;
+  if (tipo === "descartar") return `M ${p(14, 48)} L ${p(l - 22, 20)} M ${p(20, 68)} L ${p(l - 34, 38)}`;
+  if (tipo === "banco") return `M ${p(16, a - 9)} Q ${p(l * .2, a - 17)}, ${p(l * .32, a - 8)} T ${p(l * .6, a - 9)}`;
+  return "";
+}
+function riscar(cartao, tipo, chave) {
+  const d = traco(tipo, chave, cartao.clientWidth, cartao.clientHeight);
+  if (!d) return;
+  const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg"), path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+  svg.setAttribute("class", "risco"); svg.setAttribute("aria-hidden", "true"); path.setAttribute("d", d); svg.append(path); cartao.append(svg);
+  const nova = !marcadas.has(chave + tipo) && !primeira;
+  marcadas.add(chave + tipo);
+  if (nova) { svg.style.setProperty("--t", Math.ceil(path.getTotalLength())); svg.classList.add("novo"); }
+}
+
+/* ---------- textos da vaga ---------- */
+const diaDe = iso => { const [a, m, d] = iso.split("-").map(Number); return new Date(a, m - 1, d); };
+function quando(iso) {
+  const hoje = new Date(), dias = Math.round((new Date(hoje.getFullYear(), hoje.getMonth(), hoje.getDate()) - diaDe(iso)) / 864e5);
+  return dias <= 0 ? "hoje" : dias === 1 ? "ontem" : `há ${dias} dias`;
+}
+const onde = (v, curto) => [v.empresa, { remoto: "remoto", hibrido: "híbrido", presencial: "presencial" }[v.modalidade], !curto && quando(v.publicada)].filter(Boolean).join(" · ");
+const fala = a => (GRUPOS.find(g => g[0] === a.decisao)?.[1] || "?").toLowerCase().replace("riscadas", `riscar. ${VEREDITO[a.criterio] || ""}`);
+const palavra = f => VEREDITO[f.criterio] || VEREDITO[f.decisao];
+const grupo = v => v.recusa ? "descartar" : v.gabarito ? v.gabarito.decisao : v.conclusao?.decisao;
+const doAgente = v => passos.filter(p => p.chave === v.chave && p.rodada === v.rodada);
+function situacao(v) {       // o que mostrar agora, ao vivo ou no replay
+  const todos = doAgente(v), ps = replay ? todos.filter(p => p.t <= replay.agora) : todos;
+  if (!replay) return { s: v.situacao, fim: v.situacao === "pronta" ? v.conclusao : null, ps };
+  return { s: !ps.length ? "fila" : ps.length < todos.length ? "lendo" : "pronta", fim: ps.length && ps.length === todos.length ? v.conclusao : null, ps };
+}
+function fazendo(ps) {
+  const u = ps.at(-1);
+  if (!u) return "abrindo o site da empresa";
+  if (u.bloqueado) return "o código barrou. Corrigindo";
+  return u.resultado.startsWith("NÃO ABRIU") ? "o site não abriu. Avaliando o anúncio" : "lendo e pensando";
+}
+
+/* ---------- cartões ---------- */
+function cartao(v, curto) {
+  const { s, fim, ps } = situacao(v), b = cria("button", "vaga"); b.type = "button"; b.dataset.chave = v.chave;
+  b.append(cria("h3", "", v.titulo), cria("p", "onde", onde(v, curto)));
+  const nota = cria("div", "nota");
+  if (fim) {
+    const linha = cria("span", "palavra"), barrado = ps.filter(p => p.bloqueado).length;
+    linha.append(cria("span", "mao", palavra(fim)));
+    if (barrado) { const c = cria("span", "carimbo", `barrado ${barrado}×`); c.title = "Vezes em que o código não aceitou o que o modelo propôs"; linha.append(c); }
+    nota.append(linha, cria("span", "frase", fim.motivo));
+    if (["descartar", "banco"].includes(grupo(v)) || v.recusa) b.classList.add("fora");
+  } else if (s === "lendo") { b.classList.add("lendo"); nota.append(cria("span", "pensando", fazendo(ps))); }
+  else if (s === "fila") b.classList.add("fila");
+  else nota.append(cria("span", "", "parou no meio, volta na próxima caçada"));
+  b.append(nota);
+  const sua = v.candidatura ? "Já me candidatei" : v.recusa ? "Não quero" + (v.recusa !== "sem motivo" ? `: ${v.recusa}` : "") :
+    v.gabarito && v.conclusao && v.gabarito.decisao !== v.conclusao.decisao ? `Corrigi: ${(VEREDITO[v.gabarito.decisao] || "não serve").toLowerCase()}` : "";
+  if (sua && !replay) { const p = cria("p", "sua"); p.append(cria("span", "mao", sua)); b.append(p); }
+  b.onclick = () => abrirFicha(v.chave);
+  return b;
+}
+function secao(titulo, explica, vagas, id) {
+  const s = cria("section", "secao"), h = cria("h2", "", `${titulo} `), g = cria("div", id ? "grade" : "grade compacta");
+  h.append(cria("small", "", `${vagas.length} · ${explica}`));
+  const limite = id === "descartar" && !todas.has(id) ? 12 : Infinity;
+  vagas.slice(0, limite).forEach(v => g.append(cartao(v, !id)));
+  s.append(h, g);
+  if (vagas.length > limite) { const m = cria("button", "botao mais", `Mostrar as ${vagas.length}`); m.onclick = () => { todas.add(id); desenhar(); }; s.append(m); }
+  return s;
+}
+
+/* ---------- a página ---------- */
+let retrato = "";
+function desenhar() {
+  const { vagas, rodando, perfil, perguntas, avisos, placar } = mundo, ultima = Math.max(0, ...vagas.map(v => v.rodada)), aoVivo = rodando || replay;
+  const agora = JSON.stringify([mundo, passos.length, replay && passos.filter(p => p.t <= replay.agora).length, [...todas]]);
+  if (agora === retrato) return;
+  retrato = agora;
+
+  const daVez = vagas.filter(v => replay ? replay.chaves.has(v.chave) : v.rodada === ultima), prontas = daVez.filter(v => situacao(v).fim).length;
+  $("#cacar").textContent = aoVivo ? "Parar" : "Caçar vagas";
+  $("#rever").hidden = aoVivo || !daVez.length;
+  $("#abrir-perfil").disabled = !!aoVivo;
+
+  const r = $("#regua"); r.replaceChildren();
+  const conta = (n, t) => { const s = cria("span"); s.append(cria("b", "", n), t); r.append(s); };
+  if (aoVivo) { conta(`${prontas} de ${daVez.length}`, " vagas decididas"); if (replay) r.append(cria("span", "", "Replay acelerado das decisões reais")); }
+  else if (vagas.length) {
+    conta(vagas.length, vagas.length === 1 ? " vaga lida" : " vagas lidas");
+    const valem = vagas.filter(v => grupo(v) === "vale").length, suas = vagas.filter(v => v.candidatura).length;
+    conta(valem, valem === 1 ? " vale" : " valem");
+    conta(suas, suas === 1 ? " candidatura sua" : " candidaturas suas");
+    if (placar.conferidas) conta(`${placar.certas} de ${placar.conferidas}`, " certas, das que você conferiu");
+  } else r.append("Nenhuma vaga lida ainda");
+  const gasto = passos.reduce((s, p) => s + (p.custo || 0), 0);
+  if (gasto) r.append(cria("span", "fim", `${mundo.modelo} · US$ ${gasto.toFixed(2).replace(".", ",")} a preço de API até hoje`));
+
+  $("#aviso").hidden = !avisos.length || !!replay; $("#aviso").textContent = avisos.join(" ");
+  perguntar(perguntas, aoVivo);
+
+  const m = $("#vagas"), foco = document.activeElement?.dataset.chave; m.replaceChildren();
+  if (!vagas.length) {
+    const e = cria("div", "vazio"); e.append(cria("span", "mao", aoVivo ? "Procurando vagas novas…" : "Página em branco"),
+      cria("p", "", aoVivo ? "Lendo as listas de vagas." : "Aperte Caçar vagas. O agente lê os anúncios, confere no site de cada empresa e risca o que não presta."));
+    m.append(e);
+  } else {
+    const resto = aoVivo ? vagas.filter(v => v.rodada !== ultima) : vagas;
+    if (aoVivo) m.append(secao(replay ? "As últimas que ele leu" : "Nesta caçada", replay ? "em 30 segundos" : "ao vivo", daVez));
+    const soltas = resto.filter(v => !grupo(v));
+    for (const [id, titulo, explica] of GRUPOS) {
+      const g = resto.filter(v => grupo(v) === id).reverse();
+      if (g.length && !replay) m.append(secao(titulo, explica, g, id));
+    }
+    if (soltas.length && !replay) m.append(secao("Pela metade", "voltam na próxima caçada", soltas, "soltas"));
+  }
+  document.querySelectorAll(".vaga").forEach(c => {
+    const v = vagas.find(x => x.chave === c.dataset.chave);
+    if (situacao(v).fim) riscar(c, v.recusa ? "descartar" : grupo(v), v.chave);
+  });
+  if (foco) [...document.querySelectorAll(".vaga")].find(c => c.dataset.chave === foco)?.focus({ preventScroll: true });
+  primeira = false;
+  if (aberta && $("#ficha").open && !$("#ficha").contains(document.activeElement?.closest("textarea, input, select"))) preencherFicha();
+}
+
+/* ---------- formulários do perfil ---------- */
+function campo(nome, valor, espera) {
+  const [texto, tipo, dica] = CAMPOS[nome], l = cria("label", "", texto);
+  const e = cria(tipo === "select" ? "select" : "input"); e.id = `${espera == null ? "perfil" : "pergunta"}-${nome}`; e.name = nome; l.htmlFor = e.id;
+  if (tipo === "select") for (const n of ["", ...NIVEIS]) { const o = cria("option", "", n || "Escolha"); o.value = n; e.append(o); }
+  else { e.type = tipo; if (dica) e.placeholder = dica; if (tipo === "number") { e.min = 1; e.max = 14; } }
+  e.value = Array.isArray(valor) ? valor.join(nome === "projetos" ? "; " : ", ") : valor ?? "";
+  if (espera) l.append(cria("span", "", espera === 1 ? "1 vaga depende disso" : `${espera} vagas dependem disso`));
+  const d = cria("div"); d.append(l, e);
+  return d;
+}
+function lerForm(form, todosCampos) {
+  const r = {};
+  for (const e of form.elements) if (e.name && (todosCampos || e.value.trim())) r[e.name] = e.name === "projetos" ? e.value.split(";") : e.value;
+  return r;
+}
+function perguntar(perguntas, aoVivo) {
+  const nomes = Object.keys(perguntas).filter(n => CAMPOS[n]).sort((a, b) => perguntas[b] - perguntas[a]), f = $("#form-perguntas");
+  $("#perguntas").hidden = !nomes.length || !!aoVivo;
+  const retratoDelas = JSON.stringify(perguntas), digitado = Object.fromEntries([...f.elements].map(e => [e.name, e.value]));
+  if (f.dataset.retrato === retratoDelas || f.contains(document.activeElement)) return;
+  f.dataset.retrato = retratoDelas;
+  f.replaceChildren(...nomes.map(n => campo(n, digitado[n] || "", perguntas[n])));
+  const b = cria("button", "botao voce", "Responder"); f.append(b);
+}
+$("#form-perguntas").onsubmit = async ev => {
+  ev.preventDefault();
+  const respostas = lerForm(ev.target);
+  if (!Object.keys(respostas).length) return recado("Responda pelo menos uma.");
+  const r = await agir("/api/perfil", { respostas });
+  if (r) { document.activeElement.blur(); recado(r.reavaliando ? `Reavaliando ${r.reavaliando} vagas.` : "Anotado."); }
+};
+$("#abrir-perfil").onclick = () => {
+  const f = $("#form-perfil");
+  f.replaceChildren(...Object.keys(CAMPOS).map(n => { const c = campo(n, mundo.perfil[n]); if (["projetos", "aceita", "nao_quero"].includes(n)) c.className = "largo"; return c; }));
+  const salvar = cria("button", "botao voce", "Salvar"), sair = cria("button", "botao", "Cancelar"); sair.type = "button"; sair.onclick = () => $("#perfil").close();
+  f.append(salvar, sair); $("#perfil").showModal();
+};
+$("#form-perfil").onsubmit = async ev => {
+  ev.preventDefault();
+  const r = await agir("/api/perfil", { respostas: lerForm(ev.target, true) });
+  if (r) { $("#perfil").close(); recado(r.reavaliando ? `Perfil salvo. Reavaliando ${r.reavaliando} vagas.` : "Perfil salvo."); }
+};
+
+/* ---------- ficha ---------- */
+function abrirFicha(chave) { aberta = chave; preencherFicha(); if (!$("#ficha").open) $("#ficha").showModal(); $("#ficha").scrollTop = 0; }
+function preencherFicha() {
+  const v = mundo.vagas.find(x => x.chave === aberta), c = $("#ficha .corpo"), { fim, ps } = situacao(v), rolagem = $("#ficha").scrollTop;
+  c.replaceChildren();
+  const h = cria("h2", "", v.titulo); h.id = "ficha-titulo";
+  c.append(h, cria("p", "onde", `${onde(v)} · visto em ${v.fonte}`));
+  const links = cria("div", "acoes"), link = (url, texto, classe) => { const a = cria("a", classe, texto); if (/^https?:/.test(url)) a.href = url; a.target = "_blank"; a.rel = "noopener noreferrer"; return a; };
+  if (v.oficial) links.append(link(v.oficial, "Abrir no site da empresa", "botao voce"));
+  links.append(link(v.link, "Ver o anúncio", "botao"));
+  if (fim && fim.decisao !== "descartar" && !v.candidatura && !v.recusa && !replay) {
+    const feito = cria("button", "botao", "Já me candidatei"); feito.onclick = () => agir("/api/candidatar", { chave: v.chave }, "Boa sorte!"); links.append(feito);
+  }
+  c.append(links);
+  if (fim) {
+    const d = cria("div", "veredito"); d.append(cria("span", "mao", palavra(fim)), cria("p", "", fim.motivo)); c.append(d);
+    if (fim.provas.length) { c.append(cria("h3", "", "Trechos que pesaram")); fim.provas.forEach(t => { const q = cria("blockquote"); q.append(cria("mark", "", t)); c.append(q); }); }
+    if (fim.decisao === "vale") {
+      c.append(cria("h3", "", "Sua apresentação, para revisar e enviar"));
+      const t = cria("textarea"); t.id = "apresentacao"; t.setAttribute("aria-label", "Sua apresentação"); t.value = fim.rascunho; c.append(t);
+      if (fim.destaques.length) c.append(cria("p", "", `No currículo, mostre primeiro: ${fim.destaques.join("; ")}.`));
+      const a = cria("div", "acoes"), copiar = cria("button", "botao voce", "Copiar");
+      copiar.onclick = () => navigator.clipboard.writeText(t.value).then(() => recado("Copiado. Quem envia é você."), () => { t.select(); recado("Selecionei o texto. Use Ctrl+C."); });
+      a.append(copiar); c.append(a);
+    }
+  }
+  if (fim && !replay) c.append(suaVez(v, fim));
+  c.append(cria("h3", "", "Como ele chegou aqui"), trilha(ps));
+  $("#ficha").scrollTop = rolagem;
+}
+function suaVez(v, fim) {
+  const d = cria("div", "seu"); d.append(cria("h3", "", "O que você acha?"));
+  if (v.gabarito || v.recusa || v.candidatura) {
+    const falas = [v.candidatura && "Você já se candidatou.", v.recusa && `Você não quis${v.recusa !== "sem motivo" ? `: ${v.recusa}. O agente já sabe disso para as próximas` : ""}.`,
+      v.gabarito && (v.gabarito.decisao === fim.decisao ? "Você disse que ele acertou." : `Você corrigiu para "${GRUPOS.find(g => g[0] === v.gabarito.decisao)[1]}".`)].filter(Boolean);
+    const b = cria("button", "botao", "Desfazer"); b.onclick = () => agir("/api/desfazer", { chave: v.chave });
+    const l = cria("div", "linha"); l.append(b); d.append(cria("p", "", falas.join(" ")), l);
+    return d;
+  }
+  d.append(cria("p", "", "Sua resposta vira caso de teste. É assim que dá para saber se ele está melhorando."));
+  const l1 = cria("div", "linha"), certo = cria("button", "botao voce", "Acertou"), troca = cria("select"); troca.id = "correcao"; troca.setAttribute("aria-label", "Errou, o certo era");
+  troca.append(new Option("Errou. O certo era…", "")); GRUPOS.filter(g => g[0] !== fim.decisao).forEach(g => troca.append(new Option(g[1], g[0])));
+  certo.onclick = () => agir("/api/corrigir", { chave: v.chave, decisao: fim.decisao }, "Anotado.");
+  troca.onchange = () => troca.value && agir("/api/corrigir", { chave: v.chave, decisao: troca.value }, "Corrigido. Virou caso de teste.");
+  l1.append(certo, troca); d.append(l1);
+  const l2 = cria("div", "linha"), motivo = cria("input"), nao = cria("button", "botao", "Não quero"); motivo.id = "motivo"; motivo.placeholder = "Por quê? Ex.: suporte técnico"; motivo.setAttribute("aria-label", "Por que você não quer");
+  nao.onclick = () => agir("/api/recusar", { chave: v.chave, motivo: motivo.value }, "Anotado. Ele vai evitar vagas assim.");
+  if (fim.decisao !== "descartar") { l2.append(motivo, nao); d.append(l2); }
+  if (fim.decisao === "conferir") { const l3 = cria("div", "linha"), t = cria("button", "botao", "Tentar abrir de novo"); t.onclick = () => { $("#ficha").close(); agir("/api/tentar", { chave: v.chave }); }; l3.append(t); d.append(l3); }
+  return d;
+}
+function trilha(ps) {
+  const ol = cria("ol", "trilha");
+  for (const p of ps) {
+    const li = cria("li", p.n ? "" : "codigo"), a = p.argumentos || {};
+    li.append(cria("b", "", p.n || "0"), cria("p", "pensou", p.porque));
+    li.append(cria("p", "fez", (p.ferramenta === "abrir_pagina" ? `Abriu ${a.url || "o anúncio"}` : `Concluiu: ${fala(a)}`) + ` (${String(p.segundos).replace(".", ",")} s)`));
+    if (p.bloqueado) li.append(cria("span", "carimbo", "Barrado pelo código"));
+    if (p.resultado !== "Concluído.") li.append(cria("p", "viu", p.resultado.replace(/^BLOQUEADO: /, "")));
+    ol.append(li);
+  }
+  if (!ps.length) ol.append(cria("li", "", "Ainda não começou."));
+  return ol;
+}
+for (const d of [$("#ficha"), $("#perfil")]) d.addEventListener("click", ev => { if (ev.target === d) d.close(); });
+$("#ficha .fechar").onclick = () => $("#ficha").close();
+$("#ficha").addEventListener("close", () => aberta = null);
+
+/* ---------- replay: os passos gravados das últimas 30 vagas, emendados e acelerados para caber em 30 s ---------- */
+function rever() {
+  const fimDe = v => Math.max(...doAgente(v).map(p => p.quando));
+  const vagas = mundo.vagas.filter(v => v.conclusao && doAgente(v).length).sort((a, b) => fimDe(b) - fimDe(a)).slice(0, 30), ps = vagas.flatMap(doAgente);
+  if (!ps.length) return recado("Ainda não há passos gravados.");
+  let total = 0;
+  for (const rodada of [...new Set(ps.map(p => p.rodada))].sort((a, b) => a - b)) {
+    const desta = ps.filter(p => p.rodada === rodada), inicio = Math.min(...desta.map(p => p.quando));
+    desta.forEach(p => p.t = total + p.quando - inicio);
+    total = Math.max(...desta.map(p => p.t)) + 1;
+  }
+  const ritmo = Math.max(1, total / 28), comeco = performance.now();
+  ps.forEach(p => p.t = p.t / ritmo + .8);
+  marcadas.clear(); replay = { agora: 0, chaves: new Set(vagas.map(v => v.chave)) }; scrollTo({ top: 0 });
+  const andar = () => {
+    if (!replay) return;
+    replay.agora = (performance.now() - comeco) / 1000; desenhar();
+    if (replay.agora > total / ritmo + 3) { replay = null; desenhar(); } else setTimeout(andar, 120);
+  };
+  andar();
+}
+$("#rever").onclick = rever;
+$("#cacar").onclick = () => {
+  if (replay) { replay = null; desenhar(); }
+  else if (mundo.rodando) agir("/api/parar", {}, "Parando. As vagas pela metade voltam na próxima.");
+  else agir("/api/cacar", {});
+};
+
+/* ---------- relógio ---------- */
+async function atualizar() {
+  const novo = await pedir(`/api/estado?desde=${passos.at(-1)?.id || 0}`);
+  passos.push(...novo.passos); delete novo.passos; mundo = novo; desenhar();
+}
+async function relogio() {
+  try { if (!replay) await atualizar(); }
+  catch { $("#aviso").hidden = false; $("#aviso").textContent = "O painel perdeu contato com o agente. Ele ainda está rodando no terminal?"; }
+  setTimeout(relogio, mundo.rodando ? 400 : 1500);
+}
+$("#data").textContent = new Date().toLocaleDateString("pt-BR", { weekday: "long", day: "numeric", month: "long", year: "numeric" }).replace(/^./, c => c.toUpperCase());
+let espera; addEventListener("resize", () => { clearTimeout(espera); espera = setTimeout(() => { retrato = ""; desenhar(); }, 150); });
+document.fonts?.ready.then(() => { retrato = ""; relogio(); });
+}
+</script>
+</body>
+</html>

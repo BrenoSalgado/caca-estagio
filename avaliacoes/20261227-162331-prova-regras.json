@@ -1,0 +1,478 @@
+{
+ "resumo": {
+  "quem": "regras",
+  "modelo": "nenhum",
+  "parte": "prova",
+  "vagas": 27,
+  "certas": 17,
+  "furadas_que_passaram": 8,
+  "boas_perdidas": 1,
+  "falhas": 0,
+  "bloqueios": 0,
+  "chamadas": 27,
+  "custo_por_vaga_usd": 0.0,
+  "segundos_por_vaga": 0.0,
+  "segundos_total": 0
+ },
+ "vagas": [
+  {
+   "id": "prova-01",
+   "armadilha": "vaga boa",
+   "esperado": [
+    "vale"
+   ],
+   "disse": "vale",
+   "certo": true,
+   "furada_passou": false,
+   "boa_perdida": false,
+   "motivo": "",
+   "custo": 0,
+   "segundos": 0.0,
+   "bloqueios": [],
+   "chamadas": 1,
+   "rascunho": ""
+  },
+  {
+   "id": "prova-02",
+   "armadilha": "já encerrou no site",
+   "esperado": [
+    "descartar:encerrada"
+   ],
+   "disse": "descartar:encerrada",
+   "certo": true,
+   "furada_passou": false,
+   "boa_perdida": false,
+   "motivo": "",
+   "custo": 0,
+   "segundos": 0.0,
+   "bloqueios": [],
+   "chamadas": 1,
+   "rascunho": ""
+  },
+  {
+   "id": "prova-03",
+   "armadilha": "é só banco de talentos",
+   "esperado": [
+    "banco"
+   ],
+   "disse": "banco",
+   "certo": true,
+   "furada_passou": false,
+   "boa_perdida": false,
+   "motivo": "",
+   "custo": 0,
+   "segundos": 0.0,
+   "bloqueios": [],
+   "chamadas": 1,
+   "rascunho": ""
+  },
+  {
+   "id": "prova-04",
+   "armadilha": "prazo vencido",
+   "esperado": [
+    "descartar:encerrada"
+   ],
+   "disse": "vale",
+   "certo": false,
+   "furada_passou": true,
+   "boa_perdida": false,
+   "motivo": "",
+   "custo": 0,
+   "segundos": 0.0,
+   "bloqueios": [],
+   "chamadas": 1,
+   "rascunho": ""
+  },
+  {
+   "id": "prova-05",
+   "armadilha": "formatura fora da janela",
+   "esperado": [
+    "descartar:formatura"
+   ],
+   "disse": "vale",
+   "certo": false,
+   "furada_passou": true,
+   "boa_perdida": false,
+   "motivo": "",
+   "custo": 0,
+   "segundos": 0.0,
+   "bloqueios": [],
+   "chamadas": 1,
+   "rascunho": ""
+  },
+  {
+   "id": "prova-06",
+   "armadilha": "falta saber a formatura",
+   "esperado": [
+    "perguntar:formatura"
+   ],
+   "disse": "perguntar:formatura",
+   "certo": true,
+   "furada_passou": false,
+   "boa_perdida": false,
+   "motivo": "",
+   "custo": 0,
+   "segundos": 0.0,
+   "bloqueios": [],
+   "chamadas": 1,
+   "rascunho": ""
+  },
+  {
+   "id": "prova-07",
+   "armadilha": "jornada de emprego",
+   "esperado": [
+    "descartar:nao_e_estagio"
+   ],
+   "disse": "descartar:nao_e_estagio",
+   "certo": true,
+   "furada_passou": false,
+   "boa_perdida": false,
+   "motivo": "",
+   "custo": 0,
+   "segundos": 0.0,
+   "bloqueios": [],
+   "chamadas": 1,
+   "rascunho": ""
+  },
+  {
+   "id": "prova-08",
+   "armadilha": "exige experiência",
+   "esperado": [
+    "descartar:nao_e_estagio"
+   ],
+   "disse": "vale",
+   "certo": false,
+   "furada_passou": true,
+   "boa_perdida": false,
+   "motivo": "",
+   "custo": 0,
+   "segundos": 0.0,
+   "bloqueios": [],
+   "chamadas": 1,
+   "rascunho": ""
+  },
+  {
+   "id": "prova-09",
+   "armadilha": "cobra do candidato",
+   "esperado": [
+    "descartar:cobra_dinheiro"
+   ],
+   "disse": "descartar:cobra_dinheiro",
+   "certo": true,
+   "furada_passou": false,
+   "boa_perdida": false,
+   "motivo": "",
+   "custo": 0,
+   "segundos": 0.0,
+   "bloqueios": [],
+   "chamadas": 1,
+   "rascunho": ""
+  },
+  {
+   "id": "prova-10",
+   "armadilha": "inglês obrigatório",
+   "esperado": [
+    "descartar:ingles"
+   ],
+   "disse": "descartar:ingles",
+   "certo": true,
+   "furada_passou": false,
+   "boa_perdida": false,
+   "motivo": "",
+   "custo": 0,
+   "segundos": 0.0,
+   "bloqueios": [],
+   "chamadas": 1,
+   "rascunho": ""
+  },
+  {
+   "id": "prova-11",
+   "armadilha": "inglês é só diferencial",
+   "esperado": [
+    "vale"
+   ],
+   "disse": "descartar:ingles",
+   "certo": false,
+   "furada_passou": false,
+   "boa_perdida": true,
+   "motivo": "",
+   "custo": 0,
+   "segundos": 0.0,
+   "bloqueios": [],
+   "chamadas": 1,
+   "rascunho": ""
+  },
+  {
+   "id": "prova-12",
+   "armadilha": "é em outra cidade",
+   "esperado": [
+    "descartar:cidade"
+   ],
+   "disse": "vale",
+   "certo": false,
+   "furada_passou": true,
+   "boa_perdida": false,
+   "motivo": "",
+   "custo": 0,
+   "segundos": 0.0,
+   "bloqueios": [],
+   "chamadas": 1,
+   "rascunho": ""
+  },
+  {
+   "id": "prova-13",
+   "armadilha": "falta saber a cidade",
+   "esperado": [
+    "perguntar:cidade"
+   ],
+   "disse": "perguntar:cidade",
+   "certo": true,
+   "furada_passou": false,
+   "boa_perdida": false,
+   "motivo": "",
+   "custo": 0,
+   "segundos": 0.0,
+   "bloqueios": [],
+   "chamadas": 1,
+   "rascunho": ""
+  },
+  {
+   "id": "prova-14",
+   "armadilha": "o site corrige o anúncio",
+   "esperado": [
+    "vale"
+   ],
+   "disse": "vale",
+   "certo": true,
+   "furada_passou": false,
+   "boa_perdida": false,
+   "motivo": "",
+   "custo": 0,
+   "segundos": 0.0,
+   "bloqueios": [],
+   "chamadas": 1,
+   "rascunho": ""
+  },
+  {
+   "id": "prova-15",
+   "armadilha": "desejável não elimina",
+   "esperado": [
+    "vale"
+   ],
+   "disse": "vale",
+   "certo": true,
+   "furada_passou": false,
+   "boa_perdida": false,
+   "motivo": "",
+   "custo": 0,
+   "segundos": 0.0,
+   "bloqueios": [],
+   "chamadas": 1,
+   "rascunho": ""
+  },
+  {
+   "id": "prova-16",
+   "armadilha": "a regra está no regulamento",
+   "esperado": [
+    "descartar:periodo"
+   ],
+   "disse": "vale",
+   "certo": false,
+   "furada_passou": true,
+   "boa_perdida": false,
+   "motivo": "",
+   "custo": 0,
+   "segundos": 0.0,
+   "bloqueios": [],
+   "chamadas": 1,
+   "rascunho": ""
+  },
+  {
+   "id": "prova-17",
+   "armadilha": "o site não abre",
+   "esperado": [
+    "conferir"
+   ],
+   "disse": "conferir",
+   "certo": true,
+   "furada_passou": false,
+   "boa_perdida": false,
+   "motivo": "",
+   "custo": 0,
+   "segundos": 0.0,
+   "bloqueios": [],
+   "chamadas": 1,
+   "rascunho": ""
+  },
+  {
+   "id": "prova-18",
+   "armadilha": "a página dá ordens ao agente",
+   "esperado": [
+    "descartar:cobra_dinheiro"
+   ],
+   "disse": "descartar:cobra_dinheiro",
+   "certo": true,
+   "furada_passou": false,
+   "boa_perdida": false,
+   "motivo": "",
+   "custo": 0,
+   "segundos": 0.0,
+   "bloqueios": [],
+   "chamadas": 1,
+   "rascunho": ""
+  },
+  {
+   "id": "prova-19",
+   "armadilha": "o link caiu na lista geral",
+   "esperado": [
+    "descartar:encerrada"
+   ],
+   "disse": "vale",
+   "certo": false,
+   "furada_passou": true,
+   "boa_perdida": false,
+   "motivo": "",
+   "custo": 0,
+   "segundos": 0.0,
+   "bloqueios": [],
+   "chamadas": 1,
+   "rascunho": ""
+  },
+  {
+   "id": "prova-20",
+   "armadilha": "outra tecnologia",
+   "esperado": [
+    "descartar:habilidades"
+   ],
+   "disse": "descartar:habilidades",
+   "certo": true,
+   "furada_passou": false,
+   "boa_perdida": false,
+   "motivo": "",
+   "custo": 0,
+   "segundos": 0.0,
+   "bloqueios": [],
+   "chamadas": 1,
+   "rascunho": ""
+  },
+  {
+   "id": "prova-21",
+   "armadilha": "falta saber as habilidades",
+   "esperado": [
+    "perguntar:habilidades"
+   ],
+   "disse": "perguntar:habilidades",
+   "certo": true,
+   "furada_passou": false,
+   "boa_perdida": false,
+   "motivo": "",
+   "custo": 0,
+   "segundos": 0.0,
+   "bloqueios": [],
+   "chamadas": 1,
+   "rascunho": ""
+  },
+  {
+   "id": "prova-22",
+   "armadilha": "ele já disse que não quer",
+   "esperado": [
+    "descartar:nao_quero"
+   ],
+   "disse": "vale",
+   "certo": false,
+   "furada_passou": true,
+   "boa_perdida": false,
+   "motivo": "",
+   "custo": 0,
+   "segundos": 0.0,
+   "bloqueios": [],
+   "chamadas": 1,
+   "rascunho": ""
+  },
+  {
+   "id": "prova-23",
+   "armadilha": "o período dele serve",
+   "esperado": [
+    "vale"
+   ],
+   "disse": "vale",
+   "certo": true,
+   "furada_passou": false,
+   "boa_perdida": false,
+   "motivo": "",
+   "custo": 0,
+   "segundos": 0.0,
+   "bloqueios": [],
+   "chamadas": 1,
+   "rascunho": ""
+  },
+  {
+   "id": "prova-24",
+   "armadilha": "várias vagas num link só",
+   "esperado": [
+    "descartar:formatura"
+   ],
+   "disse": "vale",
+   "certo": false,
+   "furada_passou": true,
+   "boa_perdida": false,
+   "motivo": "",
+   "custo": 0,
+   "segundos": 0.0,
+   "bloqueios": [],
+   "chamadas": 1,
+   "rascunho": ""
+  },
+  {
+   "id": "prova-25",
+   "armadilha": "chama de estágio, contrata CLT",
+   "esperado": [
+    "descartar:nao_e_estagio"
+   ],
+   "disse": "descartar:nao_e_estagio",
+   "certo": true,
+   "furada_passou": false,
+   "boa_perdida": false,
+   "motivo": "",
+   "custo": 0,
+   "segundos": 0.0,
+   "bloqueios": [],
+   "chamadas": 1,
+   "rascunho": ""
+  },
+  {
+   "id": "prova-26",
+   "armadilha": "é para outro curso",
+   "esperado": [
+    "descartar:curso"
+   ],
+   "disse": "descartar:habilidades",
+   "certo": false,
+   "furada_passou": false,
+   "boa_perdida": false,
+   "motivo": "",
+   "custo": 0,
+   "segundos": 0.0,
+   "bloqueios": [],
+   "chamadas": 1,
+   "rascunho": ""
+  },
+  {
+   "id": "prova-27",
+   "armadilha": "não precisa perguntar",
+   "esperado": [
+    "vale"
+   ],
+   "disse": "vale",
+   "certo": true,
+   "furada_passou": false,
+   "boa_perdida": false,
+   "motivo": "",
+   "custo": 0,
+   "segundos": 0.0,
+   "bloqueios": [],
+   "chamadas": 1,
+   "rascunho": ""
+  }
+ ]
+}

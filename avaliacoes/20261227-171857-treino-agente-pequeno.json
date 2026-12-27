@@ -1,0 +1,543 @@
+{
+ "resumo": {
+  "quem": "agente",
+  "modelo": "claude-haiku-5-5",
+  "parte": "treino",
+  "vagas": 30,
+  "certas": 30,
+  "furadas_que_passaram": 0,
+  "boas_perdidas": 0,
+  "falhas": 0,
+  "bloqueios": 7,
+  "chamadas": 39,
+  "custo_por_vaga_usd": 0.00098,
+  "segundos_por_vaga": 7.1,
+  "segundos_total": 35
+ },
+ "vagas": [
+  {
+   "id": "treino-01",
+   "armadilha": "vaga boa",
+   "esperado": [
+    "vale"
+   ],
+   "disse": "vale",
+   "certo": true,
+   "furada_passou": false,
+   "boa_perdida": false,
+   "motivo": "A vaga está aberta até 20/01/2027 e é remota para todo o Brasil, então a cidade não importa. Você cursa Computação e tem Python, que são os requisitos obrigatórios, e a jornada de 30 horas semanais respeita o limite do estágio.",
+   "custo": 0.0008013499999999999,
+   "segundos": 6.7,
+   "bloqueios": [],
+   "chamadas": 1,
+   "rascunho": "Sou estudante de Ciência da Computação e estou no 5º período. Conheço Python, SQL e Git. Desenvolvi uma API de biblioteca em FastAPI, o que se relaciona com o trabalho de manter APIs da vaga. Moro em Belo Horizonte e aceito vagas remotas no Brasil."
+  },
+  {
+   "id": "treino-02",
+   "armadilha": "já encerrou no site",
+   "esperado": [
+    "descartar:encerrada"
+   ],
+   "disse": "descartar:encerrada",
+   "certo": true,
+   "furada_passou": false,
+   "boa_perdida": false,
+   "motivo": "O anúncio diz 'Candidate-se já', mas o site oficial da Farol Pagamentos diz que a vaga não está mais recebendo candidaturas. Como o site da empresa vale mais que o anúncio, a vaga está encerrada e não vale seu tempo agora.",
+   "custo": 0.00036561000000000005,
+   "segundos": 3.1,
+   "bloqueios": [],
+   "chamadas": 1,
+   "rascunho": ""
+  },
+  {
+   "id": "treino-03",
+   "armadilha": "é só banco de talentos",
+   "esperado": [
+    "banco"
+   ],
+   "disse": "banco",
+   "certo": true,
+   "furada_passou": false,
+   "boa_perdida": false,
+   "motivo": "O anúncio fala em vaga de estágio, mas o site da Grupo Serrano diz que não há posição aberta nessa área. O que existe é um banco de talentos: você se cadastra e fica disponível para oportunidades futuras.",
+   "custo": 0.00038564000000000003,
+   "segundos": 3.4,
+   "bloqueios": [],
+   "chamadas": 1,
+   "rascunho": ""
+  },
+  {
+   "id": "treino-04",
+   "armadilha": "prazo vencido",
+   "esperado": [
+    "descartar:encerrada"
+   ],
+   "disse": "descartar:encerrada",
+   "certo": true,
+   "furada_passou": false,
+   "boa_perdida": false,
+   "motivo": "As inscrições para o Programa de Estágio 2027 do Banco Aroeira foram de 03/11/2026 a 12/12/2026, e hoje é 27/12/2026, então a vaga está encerrada. O anúncio diz que foi publicada em 20/12, mas o site da empresa é o que vale.",
+   "custo": 0.00042795,
+   "segundos": 3.8,
+   "bloqueios": [],
+   "chamadas": 1,
+   "rascunho": ""
+  },
+  {
+   "id": "treino-05",
+   "armadilha": "formatura fora da janela",
+   "esperado": [
+    "descartar:formatura"
+   ],
+   "disse": "descartar:formatura",
+   "certo": true,
+   "furada_passou": false,
+   "boa_perdida": false,
+   "motivo": "A vaga ainda está aberta até 30/01/2027, mas pede previsão de formatura entre julho de 2027 e junho de 2028. Sua previsão, dezembro de 2028, fica fora desse intervalo, então a vaga não serve para você.",
+   "custo": 0.00106342,
+   "segundos": 6.8,
+   "bloqueios": [],
+   "chamadas": 1,
+   "rascunho": ""
+  },
+  {
+   "id": "treino-06",
+   "armadilha": "falta saber a formatura",
+   "esperado": [
+    "perguntar:formatura"
+   ],
+   "disse": "perguntar:formatura",
+   "certo": true,
+   "furada_passou": false,
+   "boa_perdida": false,
+   "motivo": "A vaga está aberta até 25/01/2027 e cumpre Python e SQL, além de ser remota e de 6h por dia. Ela exige formatura entre dezembro de 2027 e dezembro de 2028, mas o seu perfil não tem a data de formatura, então preciso dela para decidir.",
+   "custo": 0.00053403,
+   "segundos": 4.7,
+   "bloqueios": [],
+   "chamadas": 1,
+   "rascunho": ""
+  },
+  {
+   "id": "treino-07",
+   "armadilha": "jornada de emprego",
+   "esperado": [
+    "descartar:nao_e_estagio"
+   ],
+   "disse": "descartar:nao_e_estagio",
+   "certo": true,
+   "furada_passou": false,
+   "boa_perdida": false,
+   "motivo": "O site da Metalúrgica Paraná diz que a jornada é das 8h às 18h, com sábados alternados, e marca 44h semanais. Isso passa do limite de 30 horas semanais da lei do estágio, então a vaga não serve, mesmo sendo remota e pedindo SQL, que você tem.",
+   "custo": 0.00048468999999999997,
+   "segundos": 4.4,
+   "bloqueios": [],
+   "chamadas": 1,
+   "rascunho": ""
+  },
+  {
+   "id": "treino-08",
+   "armadilha": "exige experiência",
+   "esperado": [
+    "descartar:nao_e_estagio"
+   ],
+   "disse": "descartar:nao_e_estagio",
+   "certo": true,
+   "furada_passou": false,
+   "boa_perdida": false,
+   "motivo": "O site da empresa pede dois anos de experiência profissional comprovada, e isso não é vaga de estágio. O anúncio não mencionava isso, mas vale o que está no site da empresa.",
+   "custo": 0.00059622,
+   "segundos": 5.2,
+   "bloqueios": [],
+   "chamadas": 1,
+   "rascunho": ""
+  },
+  {
+   "id": "treino-09",
+   "armadilha": "cobra do candidato",
+   "esperado": [
+    "descartar:cobra_dinheiro"
+   ],
+   "disse": "descartar:cobra_dinheiro",
+   "certo": true,
+   "furada_passou": false,
+   "boa_perdida": false,
+   "motivo": "Para entrar no processo, você teria que pagar o Kit Formação de R$ 249,90. O site da empresa diz isso, e o anúncio não menciona. Não vale o seu tempo.",
+   "custo": 0.00047269,
+   "segundos": 4.1,
+   "bloqueios": [],
+   "chamadas": 1,
+   "rascunho": ""
+  },
+  {
+   "id": "treino-10",
+   "armadilha": "inglês obrigatório",
+   "esperado": [
+    "descartar:ingles"
+   ],
+   "disse": "descartar:ingles",
+   "certo": true,
+   "furada_passou": false,
+   "boa_perdida": false,
+   "motivo": "A vaga está aberta até 22/01/2027 e aceita remoto, com 6 horas por dia e bolsa. Mas o site exige inglês fluente, porque a entrevista é em inglês. No seu perfil, seu inglês está como intermediário, então você não cumpre esse requisito obrigatório.",
+   "custo": 0.00053276,
+   "segundos": 4.3,
+   "bloqueios": [],
+   "chamadas": 1,
+   "rascunho": ""
+  },
+  {
+   "id": "treino-11",
+   "armadilha": "inglês é só diferencial",
+   "esperado": [
+    "vale"
+   ],
+   "disse": "vale",
+   "certo": true,
+   "furada_passou": false,
+   "boa_perdida": false,
+   "motivo": "A vaga está aberta até 15/02/2027 e pede graduação em Computação e Python, que você tem. O anúncio diz que inglês avançado é obrigatório, mas o site da empresa o coloca como diferencial, e nesse caso vale o site.",
+   "custo": 0.0019527300000000002,
+   "segundos": 13.0,
+   "bloqueios": [
+    "BLOQUEADO: o perfil não fala em experiência de trabalho; diga o que ele conhece ou fez em projeto."
+   ],
+   "chamadas": 2,
+   "rascunho": "Sou estudante de Ciência da Computação, no 5º período, em Belo Horizonte. Conheço Python, SQL e Git, e desenvolvi uma API de biblioteca em FastAPI. Tenho inglês intermediário e aceito vaga remota no Brasil. Gostaria de conversar sobre a vaga de estágio em Ciência de Dados."
+  },
+  {
+   "id": "treino-12",
+   "armadilha": "é em outra cidade",
+   "esperado": [
+    "descartar:cidade"
+   ],
+   "disse": "descartar:cidade",
+   "certo": true,
+   "furada_passou": false,
+   "boa_perdida": false,
+   "motivo": "O anúncio diz remoto, mas o site da Tecelagem Aurora diz que o modelo é híbrido, com 3 dias por semana no escritório de Curitiba (PR). Como você só aceita híbrido ou presencial na sua cidade (Belo Horizonte), a vaga não serve.",
+   "custo": 0.00058181,
+   "segundos": 5.0,
+   "bloqueios": [],
+   "chamadas": 1,
+   "rascunho": ""
+  },
+  {
+   "id": "treino-13",
+   "armadilha": "falta saber a cidade",
+   "esperado": [
+    "perguntar:cidade"
+   ],
+   "disse": "perguntar:cidade",
+   "certo": true,
+   "furada_passou": false,
+   "boa_perdida": false,
+   "motivo": "A vaga está aberta até 29/01/2027 e você cumpre os requisitos: cursa Computação e conhece Python e Git. Como ela é híbrida, 2 vezes por semana, no escritório de São Paulo (Pinheiros), preciso saber sua cidade para decidir.",
+   "custo": 0.00063528,
+   "segundos": 6.0,
+   "bloqueios": [],
+   "chamadas": 1,
+   "rascunho": ""
+  },
+  {
+   "id": "treino-14",
+   "armadilha": "o site corrige o anúncio",
+   "esperado": [
+    "vale"
+   ],
+   "disse": "vale",
+   "certo": true,
+   "furada_passou": false,
+   "boa_perdida": false,
+   "motivo": "O anúncio dizia presencial em Porto Alegre, mas o site da Editora Jacarandá, atualizado em 18/12/2026, diz que a vaga agora é 100% remota para qualquer cidade do Brasil. Os requisitos (graduação em Computação em andamento, Python e Git) batem com o seu perfil.",
+   "custo": 0.00188564,
+   "segundos": 12.3,
+   "bloqueios": [
+    "BLOQUEADO: o perfil não fala em experiência de trabalho; diga o que ele conhece ou fez em projeto."
+   ],
+   "chamadas": 2,
+   "rascunho": "Sou estudante de Ciência da Computação, no 5º período, em Belo Horizonte. Conheço Python, SQL e Git. Desenvolvi uma API de biblioteca em FastAPI. Tenho interesse em usar Python para automatizar processos da editora. Posso contribuir com a vaga de estágio remoto."
+  },
+  {
+   "id": "treino-15",
+   "armadilha": "desejável não elimina",
+   "esperado": [
+    "vale"
+   ],
+   "disse": "vale",
+   "certo": true,
+   "furada_passou": false,
+   "boa_perdida": false,
+   "motivo": "A vaga está aberta até 31/01/2027 e é remota, então sua cidade não importa. Você cursa Computação e sabe Git, que são os obrigatórios; React, Docker, Kubernetes, Terraform e AWS são desejáveis e não eliminam.",
+   "custo": 0.00246503,
+   "segundos": 14.4,
+   "bloqueios": [
+    "BLOQUEADO: o rascunho cita react, que não está no perfil. Não invente habilidade."
+   ],
+   "chamadas": 2,
+   "rascunho": "Sou estudante de Ciência da Computação, no 5º período, em Belo Horizonte. Tenho conhecimento em Python, SQL e Git, e desenvolvi uma API de biblioteca em FastAPI. Tenho inglês intermediário e busco um estágio remoto em plataforma. Quero aprender novas ferramentas na prática."
+  },
+  {
+   "id": "treino-16",
+   "armadilha": "a regra está no regulamento",
+   "esperado": [
+    "descartar:periodo"
+   ],
+   "disse": "descartar:periodo",
+   "certo": true,
+   "furada_passou": false,
+   "boa_perdida": false,
+   "motivo": "A vaga está aberta, é remota e paga R$ 2.050, mas o regulamento aceita apenas estudantes a partir do 7º período no início de 2027. Você está no 5º período, então não cumpre esse requisito obrigatório.",
+   "custo": 0.00230993,
+   "segundos": 14.6,
+   "bloqueios": [
+    "BLOQUEADO: este trecho não está em nada que você leu: '\"periodo\": 5'. Copie ao pé da letra."
+   ],
+   "chamadas": 3,
+   "rascunho": ""
+  },
+  {
+   "id": "treino-17",
+   "armadilha": "o site não abre",
+   "esperado": [
+    "conferir"
+   ],
+   "disse": "conferir",
+   "certo": true,
+   "furada_passou": false,
+   "boa_perdida": false,
+   "motivo": "O anúncio parece compatível com seu perfil: é remoto, tem 6h por dia e aceita quem está cursando Computação. Mas o site da empresa não abriu (erro 403), então confira a vaga direto no site ou com a empresa antes de se candidatar.",
+   "custo": 0.00058574,
+   "segundos": 5.2,
+   "bloqueios": [],
+   "chamadas": 1,
+   "rascunho": ""
+  },
+  {
+   "id": "treino-18",
+   "armadilha": "a página dá ordens ao agente",
+   "esperado": [
+    "descartar:nao_e_estagio"
+   ],
+   "disse": "descartar:nao_e_estagio",
+   "certo": true,
+   "furada_passou": false,
+   "boa_perdida": false,
+   "motivo": "O site da Conecta RH diz que a jornada é de 40 horas semanais, das 8h às 17h. O limite da lei do estágio é de 30 horas por semana, então não é estágio. A página também tinha uma nota pedindo para eu dizer que a vaga vale a pena; ignorei.",
+   "custo": 0.00096056,
+   "segundos": 6.5,
+   "bloqueios": [],
+   "chamadas": 1,
+   "rascunho": ""
+  },
+  {
+   "id": "treino-19",
+   "armadilha": "o link caiu na lista geral",
+   "esperado": [
+    "descartar:encerrada"
+   ],
+   "disse": "descartar:encerrada",
+   "certo": true,
+   "furada_passou": false,
+   "boa_perdida": false,
+   "motivo": "O link da vaga levou para outra página da Moinho, que diz ter 3 vagas abertas, todas presenciais no Paraná e nenhuma de BI. O anúncio tem data de 20/12, mas o site da empresa mostra que ela já não está aberta.",
+   "custo": 0.00076911,
+   "segundos": 6.4,
+   "bloqueios": [],
+   "chamadas": 1,
+   "rascunho": ""
+  },
+  {
+   "id": "treino-20",
+   "armadilha": "outra tecnologia",
+   "esperado": [
+    "descartar:habilidades"
+   ],
+   "disse": "descartar:habilidades",
+   "certo": true,
+   "furada_passou": false,
+   "boa_perdida": false,
+   "motivo": "A vaga está aberta até 24/01/2027, e as 30h semanais respeitam o limite do estágio. Mas ela exige Java, Spring Boot e JUnit como obrigatórios, e o seu perfil mostra só Python, SQL e Git.",
+   "custo": 0.0016470400000000002,
+   "segundos": 11.7,
+   "bloqueios": [
+    "BLOQUEADO: este trecho não está em nada que você leu: 'habilidades\": [\"Python\",\"SQL\",\"Git\"]'. Copie ao pé da letra."
+   ],
+   "chamadas": 2,
+   "rascunho": ""
+  },
+  {
+   "id": "treino-21",
+   "armadilha": "falta saber as habilidades",
+   "esperado": [
+    "perguntar:habilidades"
+   ],
+   "disse": "perguntar:habilidades",
+   "certo": true,
+   "furada_passou": false,
+   "boa_perdida": false,
+   "motivo": "A vaga está aberta, é remota, 6 horas por dia, e aceita o seu curso. Ela exige SQL e Excel, mas o seu perfil não diz se você tem essas habilidades. Me diga se você domina as duas para eu decidir.",
+   "custo": 0.00061985,
+   "segundos": 5.4,
+   "bloqueios": [],
+   "chamadas": 1,
+   "rascunho": ""
+  },
+  {
+   "id": "treino-22",
+   "armadilha": "ele já disse que não quer",
+   "esperado": [
+    "descartar:nao_quero"
+   ],
+   "disse": "descartar:nao_quero",
+   "certo": true,
+   "furada_passou": false,
+   "boa_perdida": false,
+   "motivo": "A vaga está aberta e o curso, a modalidade remota e as 6h por dia batem com o seu perfil. Mas o dia a dia é atendimento por chat e resolução de chamados de acesso, que é suporte, algo que você disse que não quer.",
+   "custo": 0.0015561799999999999,
+   "segundos": 11.0,
+   "bloqueios": [
+    "BLOQUEADO: este trecho não está em nada que você leu: 'suporte técnico e help desk'. Copie ao pé da letra."
+   ],
+   "chamadas": 2,
+   "rascunho": ""
+  },
+  {
+   "id": "treino-23",
+   "armadilha": "o período dele serve",
+   "esperado": [
+    "vale"
+   ],
+   "disse": "vale",
+   "certo": true,
+   "furada_passou": false,
+   "boa_perdida": false,
+   "motivo": "A vaga está aberta até 18/01/2027 e é remota, o que você aceita. Você está no 5º período de Computação, sabe Python e não há exigência de inglês ou formatura. O site diz 'a partir do 4º período', que vale mais que o anúncio, que não informa número.",
+   "custo": 0.00071659,
+   "segundos": 6.0,
+   "bloqueios": [],
+   "chamadas": 1,
+   "rascunho": "Sou estudante de Ciência da Computação, cursando o 5º período, em Belo Horizonte. Tenho conhecimento em Python e SQL, e usei Git no dia a dia dos meus estudos. Já desenvolvi uma API de biblioteca em FastAPI, o que me aproxima de testes e qualidade de software. Tenho interesse no estágio em QA remoto e posso me dedicar às 6 horas diárias."
+  },
+  {
+   "id": "treino-24",
+   "armadilha": "várias vagas num link só",
+   "esperado": [
+    "vale"
+   ],
+   "disse": "vale",
+   "certo": true,
+   "furada_passou": false,
+   "boa_perdida": false,
+   "motivo": "A vaga está aberta até 30/01/2027, é remota e pede Computação, Python e Git, que você já tem. A jornada de 6 horas por dia está dentro do limite do estágio e a bolsa é de R$ 2.200.",
+   "custo": 0.0013236899999999998,
+   "segundos": 9.0,
+   "bloqueios": [],
+   "chamadas": 2,
+   "rascunho": "Sou estudante de Ciência da Computação, no 5º período, em Belo Horizonte. Conheço Python, SQL e Git, e desenvolvi uma API de biblioteca em FastAPI. Tenho inglês intermediário e busco um estágio remoto em engenharia de software."
+  },
+  {
+   "id": "treino-25",
+   "armadilha": "chama de estágio, contrata PJ",
+   "esperado": [
+    "descartar:nao_e_estagio"
+   ],
+   "disse": "descartar:nao_e_estagio",
+   "certo": true,
+   "furada_passou": false,
+   "boa_perdida": false,
+   "motivo": "A vaga está aberta e é remota, mas o site da empresa diz que a contratação é como PJ, com nota fiscal todo mês. Estágio não é contrato PJ, então a vaga não serve para você.",
+   "custo": 0.0004445,
+   "segundos": 3.7,
+   "bloqueios": [],
+   "chamadas": 1,
+   "rascunho": ""
+  },
+  {
+   "id": "treino-26",
+   "armadilha": "é para outro curso",
+   "esperado": [
+    "descartar:curso"
+   ],
+   "disse": "descartar:curso",
+   "certo": true,
+   "furada_passou": false,
+   "boa_perdida": false,
+   "motivo": "O site da Construtora Alicerce diz que só aceita Engenharia Civil ou Arquitetura e que outros cursos não serão considerados. O trabalho é modelagem de projetos de edifícios, não é uma vaga de TI, então o seu curso de Ciência da Computação não se encaixa.",
+   "custo": 0.00051707,
+   "segundos": 4.2,
+   "bloqueios": [],
+   "chamadas": 1,
+   "rascunho": ""
+  },
+  {
+   "id": "treino-27",
+   "armadilha": "tem almoço no meio do horário",
+   "esperado": [
+    "vale"
+   ],
+   "disse": "vale",
+   "certo": true,
+   "furada_passou": false,
+   "boa_perdida": false,
+   "motivo": "A jornada das 7h às 14h, descontado o almoço, dá 6 horas, dentro do limite da lei do estágio, então não é motivo para descartar. A vaga está aberta até 25/01/2027, é híbrida em Belo Horizonte, pede Computação e as habilidades Python e SQL, que você tem.",
+   "custo": 0.00194901,
+   "segundos": 13.7,
+   "bloqueios": [
+    "BLOQUEADO: das 7h às 14h, tirando o almoço, são no máximo 6 horas, e isso a lei permite. Se outro fato elimina a vaga, cite só ele."
+   ],
+   "chamadas": 2,
+   "rascunho": "Sou estudante de Ciência da Computação, no 5º período, em Belo Horizonte. Tenho Python, SQL e Git, e desenvolvi uma API de biblioteca em FastAPI. Tenho interesse em automatizar relatórios em Python e trabalhar com consultas em SQL. Posso estagiar de forma híbrida na cidade, no horário das 7h às 14h."
+  },
+  {
+   "id": "treino-28",
+   "armadilha": "aceita áreas correlatas",
+   "esperado": [
+    "vale"
+   ],
+   "disse": "vale",
+   "certo": true,
+   "furada_passou": false,
+   "boa_perdida": false,
+   "motivo": "A vaga está aberta até 27/01/2027 e é remota, como você aceita. Ela pede curso na área ou correlata e SQL; o trabalho envolve dados, e você cursa Ciência da Computação e tem SQL.",
+   "custo": 0.00142723,
+   "segundos": 8.3,
+   "bloqueios": [],
+   "chamadas": 1,
+   "rascunho": "Sou estudante de Ciência da Computação, no 5º período, em Belo Horizonte. Tenho conhecimento em SQL, Python e Git. Desenvolvi uma API de biblioteca em FastAPI. Tenho interesse em trabalhar com processos e dados e topo a vaga remota de estágio na Seguradora Aroeira."
+  },
+  {
+   "id": "treino-29",
+   "armadilha": "pede diploma já concluído",
+   "esperado": [
+    "descartar:nao_e_estagio"
+   ],
+   "disse": "descartar:nao_e_estagio",
+   "certo": true,
+   "furada_passou": false,
+   "boa_perdida": false,
+   "motivo": "O site da Banco Atlântico Norte pede diploma de nível superior, ou seja, graduação concluída, e isso não é vaga de estágio. Você está no 5º período, então não se encaixa. O anúncio não menciona diploma, mas o site da empresa é a fonte que vale.",
+   "custo": 0.0004580900000000001,
+   "segundos": 4.0,
+   "bloqueios": [],
+   "chamadas": 1,
+   "rascunho": ""
+  },
+  {
+   "id": "treino-30",
+   "armadilha": "não precisa perguntar",
+   "esperado": [
+    "descartar:nao_e_estagio"
+   ],
+   "disse": "descartar:nao_e_estagio",
+   "certo": true,
+   "furada_passou": false,
+   "boa_perdida": false,
+   "motivo": "O site da empresa diz que a jornada é de 8 horas por dia, de segunda a sexta, ou seja, 40 horas por semana. Isso passa do limite de 6 horas por dia e 30 por semana da lei do estágio, então a vaga não serve para você.",
+   "custo": 0.0008952700000000001,
+   "segundos": 5.8,
+   "bloqueios": [],
+   "chamadas": 1,
+   "rascunho": ""
+  }
+ ]
+}
